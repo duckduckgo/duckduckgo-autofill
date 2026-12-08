@@ -217,7 +217,17 @@ const emails = [
 ];
 
 const importTooltips = [
-    { type: 'import', title: 'import' }
+    { type: 'import', title: 'import' },
+    { type: 'import', title: 'import with password manager discover row', passwordManagerPromo: { kind: 'discover' } },
+    {
+        type: 'import',
+        title: 'import with password manager install row',
+        passwordManagerPromo: {
+            kind: 'install',
+            extensionName: '1Password',
+            iconUri: 'https://staticcdn.duckduckgo.com/d5c04536-5379-4709-8d19-d13fdd456ff6/extensions-test/onepassword-128.png',
+        },
+    },
 ];
 
 const main = document.querySelector('main');
@@ -299,11 +309,14 @@ function createImportTooltip(item, uniqueId) {
 
     const device = /** @type {InterfacePrototype} */ ({ t: getTranslator({ language: locale }) });
 
-    d.render(device, {
+    d.render(device, item.passwordManagerPromo, {
         onStarted: function () {
             throw new Error('Function not implemented.');
         },
         onDismissed: function () {
+            throw new Error('Function not implemented.');
+        },
+        onPasswordManagerPromoOpened: function () {
             throw new Error('Function not implemented.');
         },
     });
