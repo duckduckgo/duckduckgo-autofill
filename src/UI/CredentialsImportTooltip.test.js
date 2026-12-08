@@ -36,7 +36,9 @@ function rowLabels(tooltip) {
 }
 
 describe('CredentialsImportTooltip', () => {
-    const originalObservers = [global.ResizeObserver, global.MutationObserver, window.IntersectionObserver];
+    const originalResizeObserver = global.ResizeObserver;
+    const originalMutationObserver = global.MutationObserver;
+    const originalIntersectionObserver = window.IntersectionObserver;
 
     beforeEach(() => {
         // @ts-ignore
@@ -63,7 +65,9 @@ describe('CredentialsImportTooltip', () => {
     });
 
     afterEach(() => {
-        [global.ResizeObserver, global.MutationObserver, window.IntersectionObserver] = originalObservers;
+        global.ResizeObserver = originalResizeObserver;
+        global.MutationObserver = originalMutationObserver;
+        window.IntersectionObserver = originalIntersectionObserver;
         document.body.innerHTML = '';
     });
 
@@ -119,7 +123,7 @@ describe('CredentialsImportTooltip', () => {
     it('asks native to open the promo, then closes the prompt, when the promo row is clicked', () => {
         const device = createDevice();
         const { tooltip, controller } = showImportPrompt(device, { kind: 'discover' });
-        const notify = jest.spyOn(device.deviceApi, 'notify').mockImplementation(() => {});
+        const notify = jest.spyOn(device.deviceApi, 'notify').mockImplementation(async () => {});
 
         const row = tooltip.shadow.querySelectorAll('.tooltip__button')[1];
         row.dispatchEvent(new MouseEvent('mouseenter'));
