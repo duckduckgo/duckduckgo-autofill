@@ -113,14 +113,21 @@ export class HTMLTooltipUIController extends UIController {
         const hasNoCredentialsData = this._options.device.getLocalCredentials().length === 0;
         if (topContextData.credentialsImport && hasNoCredentialsData && topContextData.inputType.includes('credentials')) {
             this._options.device.firePixel({ pixelName: 'autofill_import_credentials_prompt_shown' });
-            return new CredentialsImportTooltip(topContextData.inputType, getPosition, tooltipOptions).render(this._options.device, {
-                onStarted: () => {
-                    this._options.device.credentialsImport.started();
+            return new CredentialsImportTooltip(topContextData.inputType, getPosition, tooltipOptions).render(
+                this._options.device,
+                topContextData.passwordManagerPromo,
+                {
+                    onStarted: () => {
+                        this._options.device.credentialsImport.started();
+                    },
+                    onDismissed: () => {
+                        this._options.device.credentialsImport.dismissed();
+                    },
+                    onPasswordManagerPromoOpened: () => {
+                        this._options.device.credentialsImport.passwordManagerPromoOpened();
+                    },
                 },
-                onDismissed: () => {
-                    this._options.device.credentialsImport.dismissed();
-                },
-            });
+            );
         }
 
         if (this._options.tooltipKind === 'legacy') {

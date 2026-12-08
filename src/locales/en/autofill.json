@@ -97,6 +97,22 @@
     "title": "Quickly and securely transfer your passwords from another browser or password manager.",
     "note": "Subtitle that explains the purpose of the import dialog"
   },
+  "passwordManagerPromoDiscoverHeading": {
+    "title": "Add a Password Manager Extension",
+    "note": "Label that when clicked, opens the browser's extensions settings so the user can add a third-party password manager extension"
+  },
+  "passwordManagerPromoDiscoverText": {
+    "title": "Use 1Password, Bitwarden, and more in DuckDuckGo",
+    "note": "Subtitle under 'Add a Password Manager Extension'. 1Password and Bitwarden are brand names of password managers and must not be translated."
+  },
+  "passwordManagerPromoInstallHeading": {
+    "title": "Add the {name} Extension",
+    "note": "Label that when clicked, opens the store page of a password manager browser extension. The placeholder 'name' is the password manager's brand name, e.g. 'Add the 1Password Extension'."
+  },
+  "passwordManagerPromoInstallText": {
+    "title": "You use {name} in Chrome",
+    "note": "Subtitle explaining why the extension is suggested: the user has it installed in the Chrome browser. The placeholder 'name' is the password manager's brand name, e.g. 'You use 1Password in Chrome'. Chrome is a brand name and must not be translated."
+  },
   "expiry" : {
     "title" : "Expiry",
     "note" : "Label that indicates the expiration date of credit cards."
