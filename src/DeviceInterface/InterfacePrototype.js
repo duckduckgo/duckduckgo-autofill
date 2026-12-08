@@ -475,10 +475,13 @@ class InterfacePrototype {
             return;
         }
 
+        const credentialsImport = this.credentialsImport.isAvailable() && (this.activeForm.isLogin || this.activeForm.isHybrid);
         /** @type {TopContextData} */
         const topContextData = {
             inputType,
-            credentialsImport: this.credentialsImport.isAvailable() && (this.activeForm.isLogin || this.activeForm.isHybrid),
+            credentialsImport,
+            // The promo is a second row of the import prompt, so it is only offered together with it
+            passwordManagerPromo: credentialsImport ? this.settings.availableInputTypes.passwordManagerPromo : undefined,
         };
 
         // Allow features to append/change top context data

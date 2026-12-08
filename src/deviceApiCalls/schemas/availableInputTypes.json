@@ -105,6 +105,44 @@
     },
     "credentialsImport": {
       "type": "boolean"
+    },
+    "passwordManagerPromo": {
+      "description": "(Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "description": "Suggest browsing password manager extensions",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "discover"
+            }
+          },
+          "required": ["kind"]
+        },
+        {
+          "type": "object",
+          "description": "Suggest installing a specific password manager extension",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "install"
+            },
+            "extensionName": {
+              "type": "string"
+            },
+            "iconUri": {
+              "type": "string"
+            }
+          },
+          "required": ["kind", "extensionName", "iconUri"]
+        }
+      ]
     }
   }
 }
