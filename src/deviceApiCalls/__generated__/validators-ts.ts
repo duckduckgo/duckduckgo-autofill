@@ -179,6 +179,12 @@ export interface API {
     [k: string]: unknown;
   };
   /**
+   * (Windows) User clicked the password manager promo row of the credentials import prompt
+   */
+  openPasswordManagerPromo?: {
+    [k: string]: unknown;
+  };
+  /**
    * (Windows) Get a single credit card
    */
   getCreditCard?: {
@@ -506,6 +512,19 @@ export interface AvailableInputTypes {
   email?: boolean;
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
+  /**
+   * (Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.
+   */
+  passwordManagerPromo?:
+    | null
+    | {
+        kind: "discover";
+      }
+    | {
+        kind: "install";
+        extensionName: string;
+        iconUri: string;
+      };
 }
 export interface GenericError {
   message: string;
@@ -649,6 +668,19 @@ export interface AvailableInputTypes1 {
   email?: boolean;
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
+  /**
+   * (Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.
+   */
+  passwordManagerPromo?:
+    | null
+    | {
+        kind: "discover";
+      }
+    | {
+        kind: "install";
+        extensionName: string;
+        iconUri: string;
+      };
 }
 export interface GetAutofillInitDataResponse {
   /**
