@@ -217,11 +217,17 @@ const emails = [
 ];
 
 const importTooltips = [
-    { type: 'import', title: 'import' },
-    { type: 'import', title: 'import with password manager discover row', passwordManagerPromo: { kind: 'discover' } },
+    { type: 'import', title: 'import', marginBottom: 140 },
+    {
+        type: 'import',
+        title: 'import with password manager discover row',
+        marginBottom: 195,
+        passwordManagerPromo: { kind: 'discover' },
+    },
     {
         type: 'import',
         title: 'import with password manager install row',
+        marginBottom: 190,
         passwordManagerPromo: {
             kind: 'install',
             extensionName: '1Password',
@@ -249,15 +255,25 @@ if (showAutofill.showImportTooltips) {
     importTooltips.forEach((item, index) => createImportTooltip(item, `importTooltips-${index}`));
 }
 
-function createTooltip(item, uniqueId) {
+/**
+ * Creates the label a tooltip is anchored to. The tooltip is absolutely positioned below the label,
+ * so the label's bottom margin has to leave room for it: either a vertical-spacing-N class from
+ * index.html, or an exact `marginBottom` in px when none of those steps fits snugly.
+ */
+function createAnchor(item, uniqueId) {
     const elem = document.createElement('code');
     elem.textContent = item.title || item.type;
     elem.style.position = 'relative';
     elem.id = uniqueId;
     const spacing = item.verticalSpacing || 1;
     elem.dataset.verticalSpacing = String(spacing);
-    const spacingClass = `vertical-spacing-${spacing}`;
-    elem.classList.add(spacingClass);
+    elem.classList.add(`vertical-spacing-${spacing}`);
+    if (item.marginBottom) elem.style.marginBottom = `${item.marginBottom}px`;
+    return elem;
+}
+
+function createTooltip(item, uniqueId) {
+    const elem = createAnchor(item, uniqueId);
 
     const getPosition = () => {
         return elem.getBoundingClientRect();
@@ -289,10 +305,7 @@ function createTooltip(item, uniqueId) {
     });
 }
 function createImportTooltip(item, uniqueId) {
-    const elem = document.createElement('code');
-    elem.textContent = item.title || item.type;
-    elem.style.position = 'relative';
-    elem.id = uniqueId;
+    const elem = createAnchor(item, uniqueId);
 
     const getPosition = () => elem.getBoundingClientRect();
 
