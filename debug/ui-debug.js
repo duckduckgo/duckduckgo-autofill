@@ -255,11 +255,6 @@ if (showAutofill.showImportTooltips) {
     importTooltips.forEach((item, index) => createImportTooltip(item, `importTooltips-${index}`));
 }
 
-/**
- * Creates the label a tooltip is anchored to. The tooltip is absolutely positioned below the label,
- * so the label's bottom margin has to leave room for it: either a vertical-spacing-N class from
- * index.html, or an exact `marginBottom` in px when none of those steps fits snugly.
- */
 function createAnchor(item, uniqueId) {
     const elem = document.createElement('code');
     elem.textContent = item.title || item.type;
