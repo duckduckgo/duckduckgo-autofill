@@ -156,6 +156,7 @@ export const macosWithoutOverlay = () => {
             'closeEmailProtectionTab',
             'startCredentialsImportFlow',
             'credentialsImportFlowPermanentlyDismissed',
+            'openPasswordManagerPromo',
         ],
     };
 };
@@ -273,6 +274,7 @@ export function createWebkitMocks(platform = 'macos') {
         closeEmailProtectionTab: null,
         startCredentialsImportFlow: {},
         credentialsImportFlowPermanentlyDismissed: null,
+        openPasswordManagerPromo: null,
     };
 
     /** @type {MockBuilder<any, webkitBase>} */
@@ -320,10 +322,12 @@ export function createWebkitMocks(platform = 'macos') {
 
             return this;
         },
-        withCredentialsImport(inputType) {
+        withCredentialsImport(inputType, passwordManagerPromo) {
+            /** @type {TopContextData} */
             const topContextData = {
                 inputType,
                 credentialsImport: true,
+                passwordManagerPromo,
             };
             webkitBase.pmHandlerGetAutofillInitData.success.serializedInputContext = JSON.stringify(topContextData);
             return this;

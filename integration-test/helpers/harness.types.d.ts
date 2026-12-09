@@ -58,8 +58,11 @@ interface MockBuilder<State, Mocks extends Record<string, any>> {
     withAskToUnlockProvider?(): MockBuilder<State, Mocks>;
     withCheckCredentialsProviderStatus?(): MockBuilder<State, Mocks>;
     withPasswordDecision?(choice: 'accept' | 'reject' | 'dismiss'): MockBuilder<State, Mocks>;
-    // Sets topContextData with `credentialsImport: true`
-    withCredentialsImport?(inputType: SupportedTypes): MockBuilder<State, Mocks>;
+    // Sets topContextData with `credentialsImport: true`, and the password manager promo row if given
+    withCredentialsImport?(
+        inputType: SupportedTypes,
+        passwordManagerPromo?: TopContextData['passwordManagerPromo'],
+    ): MockBuilder<State, Mocks>;
     // Remove handlers to test roll-out logic
     removeHandlers?(handlers: (keyof Mocks)[]): MockBuilder<State, Mocks>;
     // observe the current state
