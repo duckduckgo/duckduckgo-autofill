@@ -224,7 +224,7 @@
     },
     "openPasswordManagerPromo": {
       "type": "object",
-      "description": "(Windows) User clicked the password manager promo row of the credentials import prompt"
+      "description": "(macOS/Windows) User clicked the password manager promo row of the credentials import prompt"
     },
     "getCreditCard": {
       "type": "object",

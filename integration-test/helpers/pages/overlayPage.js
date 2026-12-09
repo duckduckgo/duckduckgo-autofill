@@ -44,6 +44,14 @@ export function overlayPage(page) {
         }
 
         /**
+         * @param {string} text
+         * @return {Promise<void>}
+         */
+        async assertTooltipOpen(text) {
+            return genericPage(page).assertTooltipOpen(text);
+        }
+
+        /**
          * When we're in an overlay, 'closeAutofillParent' should not be called.
          */
         async assertSelectedDetail() {
@@ -56,6 +64,23 @@ export function overlayPage(page) {
         async assertTextNotPresent(text) {
             const button = await page.locator(`button:has-text("${text}")`);
             await expect(button).toHaveCount(0);
+        }
+
+        /**
+         * @param {object} expected
+         * @param {string} expected.heading
+         * @param {string} expected.text
+         * @param {string} [expected.iconUri] - the extension icon; when omitted, the row must show the generic icon
+         */
+        async assertPasswordManagerPromoRow({ heading, text, iconUri }) {
+            const row = page.locator(`button:has-text("${heading}")`);
+            await expect(row).toBeVisible();
+            await expect(row).toContainText(text);
+            if (iconUri) {
+                await expect(row.locator('img')).toHaveAttribute('src', iconUri);
+            } else {
+                await expect(row.locator('img')).toHaveCount(0);
+            }
         }
 
         async assertCallHappenedTimes(callName, times) {

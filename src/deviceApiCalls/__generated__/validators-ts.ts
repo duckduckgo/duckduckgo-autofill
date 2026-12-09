@@ -179,7 +179,7 @@ export interface API {
     [k: string]: unknown;
   };
   /**
-   * (Windows) User clicked the password manager promo row of the credentials import prompt
+   * (macOS/Windows) User clicked the password manager promo row of the credentials import prompt
    */
   openPasswordManagerPromo?: {
     [k: string]: unknown;
