@@ -3727,6 +3727,9 @@ Source: "${matchedFrom}"`;
     "access.service.gov.uk": {
       "password-rules": "minlength: 10; required: lower; required: upper; required: digit; required: special;"
     },
+    "accor.com": {
+      "password-rules": "minlength: 10; maxlength: 20; required: lower; required: upper; required: digit; required: [!#$%&()*,.:<>?@^{|}];"
+    },
     "account.xiaomi.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: digit; required: upper,lower;"
     },
@@ -3768,6 +3771,9 @@ Source: "${matchedFrom}"`;
     },
     "ajisushionline.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; allowed: [ !#$%&*?@];"
+    },
+    "akindo-sushiro.co.jp": {
+      "password-rules": "minlength: 6; maxlength: 20; allowed: lower, upper, digit;"
     },
     "albertsons.com": {
       "password-rules": "minlength: 8; maxlength: 40; required: upper; required: [!#$%&*@^]; allowed: lower,digit;"
@@ -3841,14 +3847,20 @@ Source: "${matchedFrom}"`;
     "asahi-net.or.jp": {
       "password-rules": "minlength: 6; maxlength: 15; required: lower; required: digit;"
     },
+    "asoview.com": {
+      "password-rules": "minlength: 6; maxlength: 20; allowed: upper, lower, digit;"
+    },
     "astonmartinf1.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; allowed: special;"
+    },
+    "asus.com": {
+      "password-rules": "minlength: 8; maxlength: 25; required: lower; required: upper; required: digit; required: [!@#$%^?]; max-consecutive: 3;"
     },
     "auth.readymag.com": {
       "password-rules": "minlength: 8; maxlength: 128; required: lower; required: upper; allowed: special;"
     },
     "auth.zennioptical.com": {
-      "password-rules": "minlength: 8; maxlength: 14; required: lower; required: upper; required: digit; allowed: special;"
+      "password-rules": "minlength: 8; maxlength: 14; required: lower; required: upper; required: digit; allowed: [-!@#$&*().+,/'];"
     },
     "autify.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [!\"#$%&'()*+,./:;<=>?@[^_`{|}~]];"
@@ -3865,11 +3877,14 @@ Source: "${matchedFrom}"`;
     "bancochile.cl": {
       "password-rules": "minlength: 8; maxlength: 8; required: lower; required: upper; required: digit;"
     },
+    "band.us": {
+      "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; required: special;"
+    },
     "bankofamerica.com": {
       "password-rules": "minlength: 8; maxlength: 20; max-consecutive: 3; required: lower; required: upper; required: digit; allowed: [-@#*()+={}/?~;,._];"
     },
     "battle.net": {
-      "password-rules": "minlength: 8; maxlength: 16; required: lower, upper; allowed: digit, special;"
+      "password-rules": "minlength: 8; maxlength: 16; required: lower, upper; allowed: digit, [-~!@#$%^&*_+=`|(){}[:;\"'<>,.?/]];"
     },
     "bcassessment.ca": {
       "password-rules": "minlength: 8; maxlength: 14;"
@@ -3908,7 +3923,7 @@ Source: "${matchedFrom}"`;
       "password-rules": "minlength: 8; maxlength: 30; allowed: upper,lower,digit;"
     },
     "bloomingdales.com": {
-      "password-rules": "minlength: 7; maxlength: 16; required: lower, upper; required: digit; required: [`!@#$%^&*()+~{}'\";:<>?]];"
+      "password-rules": "minlength: 7; maxlength: 16; required: lower; required: upper; required: digit; allowed: [~`!@#$%^&*(){}[:;\"'<>?+]];"
     },
     "bluesguitarunleashed.com": {
       "password-rules": "allowed: lower, upper, digit, [!$#@];"
@@ -3970,6 +3985,9 @@ Source: "${matchedFrom}"`;
     "chase.com": {
       "password-rules": "minlength: 8; maxlength: 32; max-consecutive: 2; required: lower, upper; required: digit; required: [!#$%+/=@~];"
     },
+    "chilis.com": {
+      "password-rules": "minlength: 6; maxlength: 15; required: digit; allowed: lower, upper, [@#$%()];"
+    },
     "cigna.co.uk": {
       "password-rules": "minlength: 8; maxlength: 12; required: lower; required: upper; required: digit;"
     },
@@ -3997,6 +4015,9 @@ Source: "${matchedFrom}"`;
     "clippercard.com": {
       "password-rules": "minlength: 8; maxlength: 30; required: upper; required: lower; required: digit; required: [!@#$%^*?_&~];"
     },
+    "cocoromembers.jp.sharp": {
+      "password-rules": "minlength: 8; maxlength: 16; required: lower, upper; required: digit;"
+    },
     "cogmembers.org": {
       "password-rules": "minlength: 8; maxlength: 14; required: upper; required: digit; allowed: lower;"
     },
@@ -4012,6 +4033,9 @@ Source: "${matchedFrom}"`;
     "commerzbank.de": {
       "password-rules": "minlength: 5; maxlength: 8; required: lower, upper; required: digit;"
     },
+    "computrabajo.com": {
+      "password-rules": "minlength: 8; maxlength: 20; allowed: upper,lower,digit;"
+    },
     "consorsbank.de": {
       "password-rules": "minlength: 5; maxlength: 5; required: lower, upper, digit;"
     },
@@ -4023,6 +4047,9 @@ Source: "${matchedFrom}"`;
     },
     "costco.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; required: [-!#$%&'()*+/:;=?@[^_`{|}~]];"
+    },
+    "coupang.com": {
+      "password-rules": "minlength: 8; maxlength: 19; max-consecutive: 2;"
     },
     "coursera.com": {
       "password-rules": "minlength: 8; maxlength: 72;"
@@ -4078,6 +4105,9 @@ Source: "${matchedFrom}"`;
     "dodgeridge.com": {
       "password-rules": "minlength: 8; maxlength: 12; required: lower; required: upper; required: digit;"
     },
+    "doters.com": {
+      "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; required: [-!#$%&*+/:;<=>?@^_|];"
+    },
     "dowjones.com": {
       "password-rules": "maxlength: 15;"
     },
@@ -4120,6 +4150,9 @@ Source: "${matchedFrom}"`;
     "essportal.excelityglobal.com": {
       "password-rules": "minlength: 6; maxlength: 8; allowed: lower, upper, digit;"
     },
+    "ets.org": {
+      "password-rules": 'minlength: 8; maxlength: 16; required: lower; required: upper; required: digit, [!@#$%^&*(),.?":{}|<>];'
+    },
     "ettoday.net": {
       "password-rules": "minlength: 6; maxlength: 12;"
     },
@@ -4150,6 +4183,9 @@ Source: "${matchedFrom}"`;
     "flyertalk.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [-@#_$%^&!~?*];"
     },
+    "flyfrontier.com": {
+      "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; required: [-!#$%&()*+/:;<=>?@^{|}];"
+    },
     "flysas.com": {
       "password-rules": "minlength: 8; maxlength: 14; required: lower; required: upper; required: digit; required: [-~!@#$%^&_+=`|(){}[:\"'<>,.?]];"
     },
@@ -4167,6 +4203,9 @@ Source: "${matchedFrom}"`;
     },
     "garmin.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit;"
+    },
+    "geo-online.co.jp": {
+      "password-rules": "minlength: 8; maxlength: 16; allowed: lower, upper, digit;"
     },
     "getflywheel.com": {
       "password-rules": "minlength: 7; maxlength: 72;"
@@ -4188,6 +4227,9 @@ Source: "${matchedFrom}"`;
     },
     "guardiananytime.com": {
       "password-rules": "minlength: 8; maxlength: 50; max-consecutive: 2; required: lower; required: upper; required: digit, [-~!@#$%^&*_+=`|(){}[:;,.?]];"
+    },
+    "gumtree.com": {
+      "password-rules": "minlength: 8; maxlength: 100; required: lower; required: upper; required: digit; required: [!#$%&*?@^];"
     },
     "gwl.greatwestlife.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [-!#$%_=+<>];"
@@ -4253,7 +4295,7 @@ Source: "${matchedFrom}"`;
       "password-rules": "minlength: 8; maxlength: 30; max-consecutive: 3; required: lower; required: upper; required: digit; required: [#$%^&!@];"
     },
     "hertz.com": {
-      "password-rules": "minlength: 8; maxlength: 30; max-consecutive: 3; required: lower; required: upper; required: digit; required: [#$%^&!@];"
+      "password-rules": "minlength: 8; maxlength: 30; max-consecutive: 2; required: lower; required: upper; required: digit; required: [#$%^&!@];"
     },
     "hertz.com.au": {
       "password-rules": "minlength: 8; maxlength: 30; max-consecutive: 3; required: lower; required: upper; required: digit; required: [#$%^&!@];"
@@ -4394,7 +4436,7 @@ Source: "${matchedFrom}"`;
       "password-rules": "minlength: 8; maxlength: 30; required: lower, upper; required: digit; allowed: [-!@#^&*=+;:];"
     },
     "id.westfield.com": {
-      "password-rules": "minlength: 9; maxlength: 20; required: lower; required: upper; required: digit; required: [!\"#&'()*,./:;?@[\\^_`{|}~];"
+      "password-rules": "minlength: 12; maxlength: 20; required: lower; required: upper; required: digit; required: [!\"#&'()*,./:;?@[\\^_`{|}~];"
     },
     "identity.codesignal.com": {
       "password-rules": "minlength: 14; required: digit; required: lower, upper; required: [!#$%&*@^]"
@@ -4417,6 +4459,9 @@ Source: "${matchedFrom}"`;
     "internationalsos.com": {
       "password-rules": "required: lower; required: upper; required: digit; required: [@#$%^&+=_];"
     },
+    "investing.com": {
+      "password-rules": "minlength: 4; maxlength: 15; required: lower; required: upper; required: digit; required: digit;"
+    },
     "irctc.co.in": {
       "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit; required: [!@#$%^&*()+];"
     },
@@ -4429,11 +4474,20 @@ Source: "${matchedFrom}"`;
     "japanpost.jp": {
       "password-rules": "minlength: 8; maxlength: 16; required: digit; required: upper,lower;"
     },
+    "jdsports.co.uk": {
+      "password-rules": 'minlength: 8; maxlength: 128; required: lower; required: upper; required: digit; required: [!@#$%^&*(),.?":{}|<>];'
+    },
     "jewelosco.com": {
       "password-rules": "minlength: 8; maxlength: 40; required: upper; required: [!#$%&*@^]; allowed: lower,digit;"
     },
     "jordancu-onlinebanking.org": {
       "password-rules": "minlength: 6; maxlength: 32; allowed: upper, lower, digit,[-!\"#$%&'()*+,.:;<=>?@[^_`{|}~]];"
+    },
+    "kariyer.net": {
+      "password-rules": "minlength: 8; maxlength: 20; required: lower; required: upper; required: digit; allowed: [!#$%&'()*+,./:;<=>?@^_{}];"
+    },
+    "kawai-juku.ac.jp": {
+      "password-rules": "minlength: 10; maxlength: 12; required: lower; required: upper; required: digit; max-consecutive: 2;"
     },
     "keldoc.com": {
       "password-rules": "minlength: 12; required: lower; required: upper; required: digit; required: [!@#$%^&*];"
@@ -4471,6 +4525,9 @@ Source: "${matchedFrom}"`;
     "ladwp.com": {
       "password-rules": "minlength: 8; maxlength: 20; required: digit; allowed: lower, upper;"
     },
+    "laliga.es": {
+      "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit; required: [-!@#$%&*?^+_=.|:',();/~];"
+    },
     "launtel.net.au": {
       "password-rules": "minlength: 8; required: digit; required: digit; allowed: lower, upper;"
     },
@@ -4480,8 +4537,14 @@ Source: "${matchedFrom}"`;
     "lepida.it": {
       "password-rules": "minlength: 8; maxlength: 16; max-consecutive: 2; required: lower; required: upper; required: digit; required: [-!\"#$%&'()*+,.:;<=>?@[^_`{|}~]];"
     },
+    "level5-id.com": {
+      "password-rules": "minlength: 6; maxlength: 32; allowed: lower, upper, digit;"
+    },
     "lg.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; allowed: [-!#$%&'()*+,.:;=?@[^_{|}~]];"
+    },
+    "lightinthebox.com": {
+      "password-rules": "minlength: 7; maxlength: 15; required: lower, upper; required: digit;"
     },
     "linearity.io": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: special;"
@@ -4522,8 +4585,14 @@ Source: "${matchedFrom}"`;
     "maybank2u.com.my": {
       "password-rules": "minlength: 8; maxlength: 12; max-consecutive: 2; required: lower; required: upper; required: digit; required: [-~!@#$%^&*_+=`|(){}[:;\"'<>,.?];"
     },
+    "mazda.co.jp": {
+      "password-rules": "minlength: 6; maxlength: 16; required: lower, upper; required: digit; allowed: [!$%*.@];"
+    },
     "medicare.gov": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; required: [@!$%^*()];"
+    },
+    "meijer.com": {
+      "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit; allowed: [!#$%&()*@^];"
     },
     "meineschufa.de": {
       "password-rules": "minlength: 10; required: lower; required: upper; required: digit; required: [!?#%$];"
@@ -4545,6 +4614,12 @@ Source: "${matchedFrom}"`;
     },
     "mlb.com": {
       "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit;"
+    },
+    "monidentifiant.sncf": {
+      "password-rules": "minlength: 12; maxlength: 72; required: lower; required: upper; required: digit; required: [!#$%&*@^];"
+    },
+    "mos.jp": {
+      "password-rules": "minlength: 8; maxlength: 12; required: lower, upper; required: digit;"
     },
     "mountainwarehouse.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; allowed: [-@#$%^&*_+={}|\\:',?/`~\"();.];"
@@ -4579,6 +4654,9 @@ Source: "${matchedFrom}"`;
     "mysavings.breadfinancial.com": {
       "password-rules": "minlength: 8; maxlength: 25; required: lower; required: upper; required: digit; required: [+_%@!$*~];"
     },
+    "myschoolbucks.com": {
+      "password-rules": "minlength: 8; maxlength: 128; required: lower; required: upper; required: digit; required: [!#$%&*()+=?;,./{}|:<>@^~_];"
+    },
     "mysedgwick.com": {
       "password-rules": "minlength: 8; maxlength: 16; allowed: lower; required: upper; required: digit; required: [@#$%^&+=!];"
     },
@@ -4591,11 +4669,17 @@ Source: "${matchedFrom}"`;
     "naver.com": {
       "password-rules": "minlength: 6; maxlength: 16;"
     },
+    "ncl.com": {
+      "password-rules": "minlength: 5; maxlength: 12;"
+    },
     "nekochat.cn": {
       "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit;"
     },
     "nelnet.net": {
       "password-rules": "minlength: 8; maxlength: 15; required: lower; required: upper; required: digit, [!@#$&*];"
+    },
+    "netatmo.com": {
+      "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [@$!%*?&#];"
     },
     "netflix.com": {
       "password-rules": "minlength: 4; maxlength: 60; required: lower, upper, digit; allowed: special;"
@@ -4603,11 +4687,20 @@ Source: "${matchedFrom}"`;
     "netgear.com": {
       "password-rules": "minlength: 6; maxlength: 128; allowed: lower, upper, digit, [!@#$%^&*()];"
     },
+    "netkeiba.com": {
+      "password-rules": "minlength: 6; allowed: lower, upper, digit;"
+    },
     "networksolutions.com": {
       "password-rules": "minlength: 12; maxlength: 16;"
     },
     "nicovideo.jp": {
       "password-rules": "minlength: 12; maxlength: 32;"
+    },
+    "nissanusa.com": {
+      "password-rules": "minlength: 8; maxlength: 30; required: lower; required: upper; required: digit; required: [!@#$%^&*];"
+    },
+    "nitori-net.jp": {
+      "password-rules": "minlength: 8; maxlength: 20; required: lower, upper; required: digit; allowed: [-];"
     },
     "nowinstock.net": {
       "password-rules": "minlength: 6; maxlength: 20; allowed: lower, upper, digit;"
@@ -4615,8 +4708,14 @@ Source: "${matchedFrom}"`;
     "online.schoolsfirstfcu.org": {
       "password-rules": "minlength: 8; maxlength: 20; required: lower; required: upper; required: digit; required: [-!#$%'()*+,/=?[^_`]];"
     },
+    "onoff.app": {
+      "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: special;"
+    },
     "orange.fr": {
       "password-rules": "minlength: 8; required: upper; required: lower; required: digit; allowed: [-,.;+:!?_];"
+    },
+    "orange.ro": {
+      "password-rules": "minlength: 8; maxlength: 24; required: lower; required: upper; required: digit; required: [!@#$%^&*];"
     },
     "order.wendys.com": {
       "password-rules": "minlength: 6; maxlength: 20; required: lower; required: upper; required: digit; allowed: [!#$%&()*+/=?^_{}];"
@@ -4645,8 +4744,8 @@ Source: "${matchedFrom}"`;
     "payvgm.youraccountadvantage.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: special;"
     },
-    "pilotflyingj.com": {
-      "password-rules": "minlength: 7; required: digit; allowed: lower, upper;"
+    "pilotcompany.com": {
+      "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [-#$%&*?^];"
     },
     "pixnet.cc": {
       "password-rules": "minlength: 4; maxlength: 16; allowed: lower, upper;"
@@ -4695,6 +4794,9 @@ Source: "${matchedFrom}"`;
     },
     "priceline.com": {
       "password-rules": "required: upper; required: lower; required: digit; required: [!@#$%^&*()]; minlength: 12;"
+    },
+    "princess.com": {
+      "password-rules": "minlength: 8; maxlength: 18; required: lower; required: upper; required: digit; required: [-!#$&()*+,.?@_{}];"
     },
     "promozoneapp.nmlottery.com": {
       "password-rules": "minlength: 6; maxlength: 16; required: lower; required: upper; required: digit; allowed: special;"
@@ -4808,7 +4910,7 @@ Source: "${matchedFrom}"`;
       "password-rules": "minlength: 8; maxlength: 30; max-consecutive: 2; required: lower, upper; required: digit; allowed: [-!@#^&*=+;:];"
     },
     "southwest.com": {
-      "password-rules": "minlength: 8; maxlength: 16; required: upper; required: digit; allowed: lower, [!@#$%^*(),.;:/\\];"
+      "password-rules": "minlength: 8; maxlength: 16; required: upper; required: digit; allowed: lower;"
     },
     "speedway.com": {
       "password-rules": "minlength: 4; maxlength: 8; required: digit;"
@@ -4849,6 +4951,9 @@ Source: "${matchedFrom}"`;
     "sunlife.com": {
       "password-rules": "minlength: 8; maxlength: 10; required: digit; required: lower, upper;"
     },
+    "switch-bot.com": {
+      "password-rules": `minlength: 8; maxlength: 16; required: lower, upper; required: digit; allowed: [-!@#$%^&*()_=+{}|;:'",.<>?[]];`
+    },
     "t-mobile.net": {
       "password-rules": "minlength: 8; maxlength: 16;"
     },
@@ -4870,6 +4975,12 @@ Source: "${matchedFrom}"`;
     "themovingportal.co.uk": {
       "password-rules": `minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; allowed: [-@#$%^&*_+={}|\\:',?/'~" ();.[]];`
     },
+    "thermomix.com": {
+      "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [!#$%&*@^];"
+    },
+    "ticketspace.jp": {
+      "password-rules": "minlength: 6; maxlength: 16; allowed: lower, upper, digit;"
+    },
     "ticketweb.com": {
       "password-rules": "minlength: 12; maxlength: 15;"
     },
@@ -4878,6 +4989,9 @@ Source: "${matchedFrom}"`;
     },
     "tomthumb.com": {
       "password-rules": "minlength: 8; maxlength: 40; required: upper; required: [!#$%&*@^]; allowed: lower,digit;"
+    },
+    "toshin.com": {
+      "password-rules": "minlength: 8; maxlength: 32; allowed: lower, upper, digit;"
     },
     "training.confluent.io": {
       "password-rules": "minlength: 6; maxlength: 16; required: lower; required: upper; required: digit; allowed: [!#$%*@^_~];"
@@ -4993,6 +5107,9 @@ Source: "${matchedFrom}"`;
     "wellsfargo.com": {
       "password-rules": "minlength: 8; maxlength: 32; required: lower; required: upper; required: digit;"
     },
+    "wizzair.com": {
+      "password-rules": "minlength: 12; maxlength: 16; required: lower; required: upper; required: digit; required: special;"
+    },
     "wmata.com": {
       "password-rules": 'minlength: 8; required: lower, upper; required: digit; required: digit; required: [-!@#$%^&*~/"()_=+\\|,.?[]];'
     },
@@ -5001,6 +5118,9 @@ Source: "${matchedFrom}"`;
     },
     "wsj.com": {
       "password-rules": "minlength: 5; maxlength: 15; required: digit; allowed: lower, upper, [-~!@#$^*_=`|(){}[:;\"'<>,.?]];"
+    },
+    "wunderground.com": {
+      "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [!#$%&.@];"
     },
     "xfinity.com": {
       "password-rules": "minlength: 8; maxlength: 16; required: lower, upper; required: digit;"
@@ -5017,11 +5137,17 @@ Source: "${matchedFrom}"`;
     "yeti.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit; required: [#$%*];"
     },
+    "yiiotcloud.com": {
+      "password-rules": "minlength: 8; maxlength: 16; required: lower; required: upper; required: digit; allowed: [-];"
+    },
     "zara.com": {
       "password-rules": "minlength: 8; required: lower; required: upper; required: digit;"
     },
     "zdf.de": {
       "password-rules": "minlength: 8; required: upper; required: digit; allowed: lower, special;"
+    },
+    "zennioptical.com": {
+      "password-rules": "minlength: 8; maxlength: 14; required: lower; required: upper; required: digit; allowed: [-!@#$&*().+,/'];"
     },
     "zoom.us": {
       "password-rules": "minlength: 8; maxlength: 32; max-consecutive: 3; required: lower; required: upper; required: digit;"
