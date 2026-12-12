@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { macosContentScopeReplacements, iosContentScopeReplacements } from './mocks.webkit.js';
@@ -30,6 +31,8 @@ export async function withEmailProtectionExtensionSignedInAs(page, username) {
 
     if (serviceWorkers.length > 0) {
         const [serviceWorker] = serviceWorkers;
+        // Playwright lists the worker as soon as it exists, which can be before background.js has defined its globals.
+        await expect.poll(() => serviceWorker.evaluate(() => typeof globalThis.setEmailProtectionUserData)).toBe('function');
         await serviceWorker.evaluateHandle(
             (personalAddress) => {
                 globalThis.setEmailProtectionUserData(personalAddress);
