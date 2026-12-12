@@ -50,8 +50,11 @@ The tooltips use the system font, so a screenshot only matches a baseline taken 
 
 - **A local pass does not check the committed baselines.** It only says that nothing changed since the base revision.
 - **After an intended UI change, the local run fails. That is the result to report**, with the diff images from `test-results/`. Check that they show the change you meant and nothing else.
-- **Don't update the baselines locally.** `npm run test:screenshots:update` on your machine writes baselines that fail on CI.
-- **CI's baselines are updated on the PR**, by the `Update Screenshots on a PR` workflow: `gh workflow run screenshot-tests-update.yml -f pr_number=<number>`. It pushes a commit to the PR, so ask before you run it. Until then the PR's `screenshot-tests` check fails.
+- **Don't update the baselines yourself.** Not locally: `npm run test:screenshots:update` on your machine writes baselines that fail on CI. And not on CI: don't run the `Update Screenshots on a PR` workflow. Accepting a visual change is a person's decision.
+- **Alert the person instead.** Whenever a local screenshot run failed because of your change, say this in your report, in plain words:
+    - The `screenshot-tests` check on the PR will fail, because CI's baselines still show the old UI.
+    - They need to review the diff images. Give the paths in `test-results/` and say what changed in each.
+    - If the change is what they want, they run the `Update Screenshots on a PR` workflow with the PR number. It commits the new baselines to the PR.
 - **`-- --base=HEAD`** compares with the last commit, to see only uncommitted changes. Every other argument goes to Playwright.
 
 The logic is in `scripts/test-screenshots.mjs`. The full explanation, and why a fixed font is not used instead, is in `docs/playwright-tests.md` under "Screenshot tests".

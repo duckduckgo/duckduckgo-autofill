@@ -101,7 +101,8 @@ if (exitCode === 0) {
     console.log(`
 The UI differs from ${base.slice(0, 9)} (${baseRef}). See the diff images in test-results/, or run: npx playwright show-report
 If the change is intended, this failure is the expected result. Don't update the baselines on your machine.
-Push the change, then run the "Update Screenshots on a PR" workflow on your PR: it commits the new baselines for CI.
+On the PR, the screenshot-tests check will fail until a person has reviewed the diffs and run the
+"Update Screenshots on a PR" workflow, which commits the new baselines.
 More in docs/playwright-tests.md, "Screenshot tests".`);
 }
 process.exit(exitCode);
