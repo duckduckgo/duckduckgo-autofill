@@ -71,7 +71,6 @@ To run tests of several checkouts at the same time, pass the port to each test r
 
 ```shell
 AUTOFILL_TEST_PORT=3220 npm run test:integration
-AUTOFILL_TEST_PORT=3221 npm run test:screenshots
 ```
 
 `npm run serve` always uses port 3210.
@@ -123,6 +122,35 @@ npm run test:integration -- --grep '@flaky'
 ```shell
 npm run test:integration -- --grep-invert '@flaky' 
 ```
+
+## Screenshot tests
+
+`integration-test/screenshot-tests` takes a screenshot of the [debug UI](./ui-debug.md) for each platform, in light
+and dark mode.
+
+```shell
+npm run test:screenshots
+```
+
+The tooltips use the system font, so a screenshot only matches a baseline that was taken on the same machine. That is
+why the command works differently on your machine and on CI:
+
+- **Locally**, it first takes the baselines on your machine, from the revision where your branch left the remote's
+  `main`. Then it compares your working tree with them. A pass means your changes did not alter the UI. A failure
+  shows what they altered: look at the diff images in `test-results/`, or run `npx playwright show-report`.
+- **On CI**, it compares with the committed baselines in `integration-test/screenshot-tests/__screenshots__`.
+
+```shell
+# compare with the last commit instead, to see only uncommitted changes
+npm run test:screenshots -- --base=HEAD
+# every other argument goes to Playwright
+npm run test:screenshots -- --project=macos
+```
+
+A local run uses a free port of its own, so `AUTOFILL_TEST_PORT` is not needed.
+
+Don't update the committed baselines from your machine: they would not match on CI. When a UI change is intended, run
+the `Update Screenshots on a PR` workflow on your PR. It commits the new baselines.
 
 ---
 
