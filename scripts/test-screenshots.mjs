@@ -94,4 +94,14 @@ if (baselinesTaken !== 0) {
 }
 
 console.log(`2/2 Comparing your working tree with them\n`);
-process.exit(playwright(playwrightArgs, env));
+const exitCode = playwright(playwrightArgs, env);
+if (exitCode === 0) {
+    console.log(`\nNo UI change compared with ${base.slice(0, 9)} (${baseRef}).`);
+} else {
+    console.log(`
+The UI differs from ${base.slice(0, 9)} (${baseRef}). See the diff images in test-results/, or run: npx playwright show-report
+If the change is intended, this failure is the expected result. Don't update the baselines on your machine.
+Push the change, then run the "Update Screenshots on a PR" workflow on your PR: it commits the new baselines for CI.
+More in docs/playwright-tests.md, "Screenshot tests".`);
+}
+process.exit(exitCode);
