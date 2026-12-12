@@ -27,7 +27,6 @@ Read the guide of the suite before you use it. [features/README.md](features/REA
 
 - **Stay inside the three suites.** To prove new behaviour, add to the matching suite in its existing pattern: a spec, an entry on the debug UI page, or a test form. Don't write one-off Playwright scripts, and don't treat a page you clicked through by hand as proof. If a claim fits none of the three, ask the maintainers.
 - **A failure is a result.** Report it. Don't change an assertion, a screenshot baseline or an `expectedFailures` list to get a pass, unless that change is the point of the work.
-- **Don't update screenshot baselines locally.** `npm run test:screenshots:update` on your machine writes baselines that fail on CI. After an intended UI change, the `Update Screenshots on a PR` workflow commits them.
 - **Mock only the native app.** The `MockBuilder` mocks stand in for a real boundary. Don't mock modules under `src/` in a flow spec, and don't reach a state through `page.evaluate` that a user reaches by clicking and typing.
 - **"Nothing happened" needs a sign of life.** A test for "no prompt" also passes when the script never started. Pair it with something that did happen, as `assertAnyMockCallOccurred()` in `loginPage` does.
 - **Say what you did not run.** A flow that passed on one platform is not verified on another.
@@ -39,7 +38,23 @@ Read the guide of the suite before you use it. [features/README.md](features/REA
 - **The filename picks the platform.** `login-form.ios.spec.js` runs only in the `ios` project. The projects are `macos`, `ios`, `android`, `windows` and `extension`. Each one is device emulation plus a mocked native transport, not the native app.
 - **CI retries a failed flow test up to seven times. A local run does not retry.** Unstable tests carry `@flaky` in their title. When only a `@flaky` test fails, rerun it with `--retries=2` and report both runs.
 - **A Jest filter that matches nothing passes.** `-t 'no-such-form'` exits 0 with every test skipped. Read the counts.
-- **A locally passing screenshot run says "no change from the base revision".** It does not check the committed baselines. After an intended UI change the local run fails, and that failure with its diff images is the result to report.
+
+## Screenshot tests: local and CI differ
+
+The tooltips use the system font, so a screenshot only matches a baseline taken on the same machine. `npm run test:screenshots` therefore compares with different baselines depending on where it runs:
+
+| Where | Compares your working tree with | A pass means |
+| --- | --- | --- |
+| Your machine | The base revision (where the branch left the remote's `main`), rendered on this machine first. Any changed pixel fails. | Your changes did not alter the UI |
+| CI | The committed baselines in `integration-test/screenshot-tests/__screenshots__/`, which CI rendered | The UI matches the committed baselines |
+
+- **A local pass does not check the committed baselines.** It only says that nothing changed since the base revision.
+- **After an intended UI change, the local run fails. That is the result to report**, with the diff images from `test-results/`. Check that they show the change you meant and nothing else.
+- **Don't update the baselines locally.** `npm run test:screenshots:update` on your machine writes baselines that fail on CI.
+- **CI's baselines are updated on the PR**, by the `Update Screenshots on a PR` workflow: `gh workflow run screenshot-tests-update.yml -f pr_number=<number>`. It pushes a commit to the PR, so ask before you run it. Until then the PR's `screenshot-tests` check fails.
+- **`-- --base=HEAD`** compares with the last commit, to see only uncommitted changes. Every other argument goes to Playwright.
+
+The logic is in `scripts/test-screenshots.mjs`. The full explanation, and why a fixed font is not used instead, is in `docs/playwright-tests.md` under "Screenshot tests".
 
 ## Evidence
 

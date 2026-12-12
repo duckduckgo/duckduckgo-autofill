@@ -36,6 +36,7 @@ When you add a spec or a feature, add it to the table.
 
 ## Tooltip UI
 
+- A local run compares with the base revision, and CI compares with the committed baselines. See "Screenshot tests: local and CI differ" in [../SKILL.md](../SKILL.md) before you read a pass or a failure.
 - To cover a new state, add an entry to the matching array in `debug/ui-debug.js` (`credentials`, `identities`, `creditCards`, `emails`, `importTooltips`). It then appears in every screenshot.
 - Each screenshot holds every state, so one changed row fails all ten tests. The diff image shows which row moved.
 - The page counts as ready when `#importTooltips-0` is visible, because the import tooltips are created last. If you reorder the sections, update `waitForTooltipsToRender()`.
