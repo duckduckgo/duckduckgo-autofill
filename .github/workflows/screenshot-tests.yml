@@ -47,7 +47,7 @@ jobs:
             - name: Font experiment - OS and font file versions
               run: |
                   sw_vers
-                  shasum -a 256 /System/Library/Fonts/Supplemental/Arial.ttf /System/Library/Fonts/Menlo.ttc /System/Library/Fonts/SFNS.ttf node_modules/@duckduckgo/privacy-test-pages/features/fonts/ProximaNova-Reg-webfont.woff2 || true
+                  shasum -a 256 /System/Library/Fonts/Supplemental/Arial.ttf '/System/Library/Fonts/Supplemental/Arial Bold.ttf' /System/Library/Fonts/Menlo.ttc /System/Library/Fonts/SFNS.ttf node_modules/@duckduckgo/privacy-test-pages/features/fonts/ProximaNova-Reg-webfont.woff2 || true
 
             - run: npm run test:screenshots
 
