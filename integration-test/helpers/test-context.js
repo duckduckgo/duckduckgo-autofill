@@ -48,8 +48,7 @@ export function testContext(test) {
                         };
                         context = await browserTypes[browserName].launchPersistentContext(dataDir, launchOptions);
 
-                        // For manifest v3, we need to wait for the service worker. The limit makes an extension that
-                        // failed to load an error here, instead of a test timeout that would skip the cleanup below.
+                        // For manifest v3, we need to wait for the service worker. If it fails, it errors instead of timing out.
                         if (context.serviceWorkers().length === 0) {
                             await context.waitForEvent('serviceworker', { timeout: 15000 });
                         }
