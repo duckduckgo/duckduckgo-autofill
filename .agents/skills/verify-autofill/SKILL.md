@@ -7,7 +7,7 @@ description: "Prove a change to DuckDuckGo Autofill (@duckduckgo/autofill: the s
 
 Autofill is a script that DuckDuckGo's apps inject into web pages. There is no app to launch from this checkout. The repository's test suites are the verification harness: they run the built bundle in a real browser page, with the native app's side mocked.
 
-This skill adds no harness of its own. It says which suite proves what, and lists the rules and traps that the suites and their docs don't spell out.
+This skill says which suite proves what, and lists the rules and traps that the suites and their docs don't spell out.
 
 The native apps (macOS, iOS, Android, Windows) are out of scope. They have their own end-to-end flows. Don't try to build or launch one from here, and report anything that only a native app can show as unverified.
 
@@ -62,7 +62,7 @@ The logic is in `scripts/test-screenshots.mjs`. The full explanation is in `docs
 
 ## Evidence
 
-Playwright writes its report to `playwright-report/` and traces, screenshots and diff images to `test-results/`. Both are ignored by git and overwritten by the next run. To keep a run, send them elsewhere:
+Playwright writes its report to `playwright-report/` and traces, screenshots and diff images to `test-results/`. Both are ignored by git and overwritten by the next run. To keep a run, send them to a directory outside the checkout (`$EVIDENCE` below):
 
 ```sh
 PLAYWRIGHT_HTML_OUTPUT_DIR="$EVIDENCE/report" npm run test:integration -- --output "$EVIDENCE/test-results" --trace on --project=macos integration-test/tests/login-form.macos.spec.js
