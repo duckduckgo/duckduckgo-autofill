@@ -158,12 +158,6 @@ A local run uses a free port of its own, so `AUTOFILL_TEST_PORT` is not needed.
 
 Don't update the committed baselines from your machine (`npm run test:screenshots:update`): they would not match on CI.
 
-### Why it works this way
-
-We tried a simpler setup, with one set of baselines for everyone and all text in a fixed font (Arial). CI and a Mac
-then match almost exactly, but Windows and Linux machines still don't: they have a different Arial or none, and draw
-text differently. Comparing with a baseline from the same machine works everywhere.
-
 ---
 
 # Workflows

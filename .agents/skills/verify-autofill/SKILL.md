@@ -58,7 +58,7 @@ The tooltips use the system font, so a screenshot only matches a baseline taken 
 - **When the person asks you to update the baselines**, run the `Update Screenshots on a PR` workflow on their PR: `gh workflow run screenshot-tests-update.yml -f pr_number=<number>`. It commits the new baselines to the PR as `Update screenshots via workflow`. The run shows as failed even when it worked, so check that the commit appeared, then pull it.
 - **`-- --base=HEAD`** compares with the last commit, to see only uncommitted changes. Every other argument goes to Playwright.
 
-The logic is in `scripts/test-screenshots.mjs`. The full explanation, and why a fixed font is not used instead, is in `docs/playwright-tests.md` under "Screenshot tests".
+The logic is in `scripts/test-screenshots.mjs`. The full explanation is in `docs/playwright-tests.md` under "Screenshot tests".
 
 ## Evidence
 
