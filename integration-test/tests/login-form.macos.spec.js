@@ -2,6 +2,7 @@ import { constants } from '../helpers/mocks.js';
 import { createWebkitMocks, macosContentScopeReplacements } from '../helpers/mocks.webkit.js';
 import { createAutofillScript, forwardConsoleMessages } from '../helpers/harness.js';
 import { test as base } from '@playwright/test';
+import { testContext } from '../helpers/test-context.js';
 import { createAvailableInputTypes } from '../helpers/utils.js';
 import { loginPage } from '../helpers/pages/loginPage.js';
 import { overlayPage } from '../helpers/pages/overlayPage.js';
@@ -11,7 +12,7 @@ import { shadowInputsLoginPage } from '../helpers/pages/shadowInputsLoginPage.js
 /**
  *  Tests for various auto-fill scenarios on macos
  */
-const test = base.extend({});
+const test = testContext(base);
 
 const { personalAddress, privateAddress0: privateAddress } = constants.fields.email;
 const password = '123456';
