@@ -31,7 +31,8 @@ export async function withEmailProtectionExtensionSignedInAs(page, username) {
 
     if (serviceWorkers.length > 0) {
         const [serviceWorker] = serviceWorkers;
-        // Playwright lists the worker as soon as it exists, which can be before background.js has defined its globals.
+        // Prevents a race condition with the extension tests. Playwright lists the worker as soon as it exists,
+        // which can be before background.js has defined its globals, causing the test to fail.
         await expect.poll(() => serviceWorker.evaluate(() => typeof globalThis.setEmailProtectionUserData)).toBe('function');
         await serviceWorker.evaluateHandle(
             (personalAddress) => {
