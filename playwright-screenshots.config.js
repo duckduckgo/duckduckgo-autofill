@@ -58,7 +58,9 @@ const config = {
         port,
         reuseExistingServer: true,
         // the same server as `npm run serve`, on the chosen port
-        command: `DEBUG_UI=true npm run build && npx http-server -c-1 --port ${port} ./`,
+        command: `npm run build && npx http-server -c-1 --port ${port} ./`,
+        // builds the debug UI too. Set here, not in the command, so that it also works in Windows cmd
+        env: { DEBUG_UI: 'true' },
         ignoreHTTPSErrors: true,
         cwd: serveFrom,
     },
