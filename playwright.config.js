@@ -8,6 +8,11 @@ const { devices } = require('@playwright/test');
 // require('dotenv').config();
 
 /**
+ * The port of the local web server. Pass different AUTOFILL_TEST_PORT to run parallel tests for several checkouts (e.g. git worktrees).
+ */
+const port = Number(process.env.AUTOFILL_TEST_PORT) || 3210;
+
+/**
  * @see https://playwright.dev/docs/test-configuration
  * @type {import('@playwright/test').PlaywrightTestConfig}
  */
@@ -44,9 +49,10 @@ const config = {
     },
     /* let Playwright start/stop the server for us */
     webServer: {
-        port: 3210,
+        port,
         reuseExistingServer: true,
-        command: 'npm run build && npm run serve',
+        // the same server as `npm run serve`, on the chosen port
+        command: `npm run build && npx http-server -c-1 --port ${port} ./`,
         ignoreHTTPSErrors: true,
     },
 
