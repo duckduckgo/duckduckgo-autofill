@@ -66,9 +66,8 @@ await createAutofillScript()
 Unless a server is already running on port 3210, Playwright runs `npm run build` before the tests (see `webServer` in
 `playwright.config.js`). So edit files in `src/`, not `dist/` - changes to `dist/` get overwritten.
 
-The port is 3210 by default. Playwright reuses a server that is already running there, even one started from another
-checkout, and that server serves the other checkout's test pages. To run the tests of several checkouts at the same time
-(git worktrees, for example), give each run its own port:
+The port is 3210 by default. Playwright reuses the server if one is already running (e.g. git worktrees, for example).
+To run tests of several checkouts at the same time, pass the port to each test run:
 
 ```shell
 AUTOFILL_TEST_PORT=3220 npm run test:integration
