@@ -33,11 +33,9 @@ export function testContext(test) {
                         dataDir = mkdtempSync(tmpDirPrefix);
                         const browserTypes = { chromium, firefox };
                         const launchOptions = {
-                            // Extensions need a persistent context. The `chromium` channel is the full Chromium build,
-                            // whose headless mode loads them; the default headless shell does not.
+                            // The default headless shell can't load extensions, so use the full Chromium build.
                             // https://playwright.dev/docs/chrome-extensions
                             channel: browserName === 'chromium' ? 'chromium' : undefined,
-                            // follows the `headless` option, so `--headed` still shows the browser
                             headless,
                             viewport: {
                                 width: 1920,
