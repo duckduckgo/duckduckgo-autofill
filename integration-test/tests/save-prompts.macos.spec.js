@@ -2,13 +2,14 @@ import { createAutofillScript, defaultMacosScript, forwardConsoleMessages } from
 import { constants } from '../helpers/mocks.js';
 import { createWebkitMocks, macosContentScopeReplacements } from '../helpers/mocks.webkit.js';
 import { test as base } from '@playwright/test';
+import { testContext } from '../helpers/test-context.js';
 import { signupPage } from '../helpers/pages/signupPage.js';
 import { loginPage } from '../helpers/pages/loginPage.js';
 import { loginWithTextareaPage } from '../helpers/pages/loginWithTextareaPage.js';
 /**
  *  Tests for various auto-fill scenarios on macos
  */
-const test = base.extend({});
+const test = testContext(base);
 
 test.describe('macos', () => {
     test.describe('prompting to save data', () => {
