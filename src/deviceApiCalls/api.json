@@ -222,6 +222,10 @@
       "type": "object",
       "description": "(macOS/Windows) Opens the native password import flow UI"
     },
+    "openPasswordManagerPromo": {
+      "type": "object",
+      "description": "(macOS/Windows) User clicked the password manager promo row of the credentials import prompt"
+    },
     "getCreditCard": {
       "type": "object",
       "description": "(Windows) Get a single credit card",

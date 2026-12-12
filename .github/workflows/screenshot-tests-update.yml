@@ -20,7 +20,7 @@ permissions:
 jobs:
     update-pr-with-screenshots:
         name: Update PR With Screenshots
-        runs-on: macos-14
+        runs-on: macos-15
         steps:
             - uses: actions/checkout@v4
 

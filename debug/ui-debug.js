@@ -217,7 +217,23 @@ const emails = [
 ];
 
 const importTooltips = [
-    { type: 'import', title: 'import' }
+    { type: 'import', title: 'import', marginBottom: 140 },
+    {
+        type: 'import',
+        title: 'import with password manager discover row',
+        marginBottom: 195,
+        passwordManagerPromo: { kind: 'discover' },
+    },
+    {
+        type: 'import',
+        title: 'import with password manager install row',
+        marginBottom: 190,
+        passwordManagerPromo: {
+            kind: 'install',
+            extensionName: '1Password',
+            iconUri: 'https://staticcdn.duckduckgo.com/d5c04536-5379-4709-8d19-d13fdd456ff6/extensions-test/onepassword-128.png',
+        },
+    },
 ];
 
 const main = document.querySelector('main');
@@ -239,15 +255,20 @@ if (showAutofill.showImportTooltips) {
     importTooltips.forEach((item, index) => createImportTooltip(item, `importTooltips-${index}`));
 }
 
-function createTooltip(item, uniqueId) {
+function createAnchor(item, uniqueId) {
     const elem = document.createElement('code');
     elem.textContent = item.title || item.type;
     elem.style.position = 'relative';
     elem.id = uniqueId;
     const spacing = item.verticalSpacing || 1;
     elem.dataset.verticalSpacing = String(spacing);
-    const spacingClass = `vertical-spacing-${spacing}`;
-    elem.classList.add(spacingClass);
+    elem.classList.add(`vertical-spacing-${spacing}`);
+    if (item.marginBottom) elem.style.marginBottom = `${item.marginBottom}px`;
+    return elem;
+}
+
+function createTooltip(item, uniqueId) {
+    const elem = createAnchor(item, uniqueId);
 
     const getPosition = () => {
         return elem.getBoundingClientRect();
@@ -279,10 +300,7 @@ function createTooltip(item, uniqueId) {
     });
 }
 function createImportTooltip(item, uniqueId) {
-    const elem = document.createElement('code');
-    elem.textContent = item.title || item.type;
-    elem.style.position = 'relative';
-    elem.id = uniqueId;
+    const elem = createAnchor(item, uniqueId);
 
     const getPosition = () => elem.getBoundingClientRect();
 
@@ -299,11 +317,14 @@ function createImportTooltip(item, uniqueId) {
 
     const device = /** @type {InterfacePrototype} */ ({ t: getTranslator({ language: locale }) });
 
-    d.render(device, {
+    d.render(device, item.passwordManagerPromo, {
         onStarted: function () {
             throw new Error('Function not implemented.');
         },
         onDismissed: function () {
+            throw new Error('Function not implemented.');
+        },
+        onPasswordManagerPromoOpened: function () {
             throw new Error('Function not implemented.');
         },
     });

@@ -62,6 +62,7 @@ interface TopContextData {
     inputType: import('./Form/matching').SupportedTypes;
     credentials?: Omit<CredentialsObject, 'id'>[];
     credentialsImport?: boolean;
+    passwordManagerPromo?: import('./deviceApiCalls/__generated__/validators-ts').AvailableInputTypes['passwordManagerPromo'];
     totp?: string;
 }
 

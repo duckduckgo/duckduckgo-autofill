@@ -108,7 +108,11 @@ test.describe('Import credentials prompt', () => {
     });
 
     test.describe('in overlay', async () => {
-        test('when credentials import prompt is clicked, native API call is made', async ({ page }) => {
+        /**
+         * @param {import('@playwright/test').Page} page
+         * @param {TopContextData['passwordManagerPromo']} [passwordManagerPromo] - the password manager promo row to show, if any
+         */
+        async function openImportPrompt(page, passwordManagerPromo) {
             await forwardConsoleMessages(page);
             await createWebkitMocks()
                 .withAvailableInputTypes(
@@ -120,7 +124,7 @@ test.describe('Import credentials prompt', () => {
                         credentialsImport: true,
                     }),
                 )
-                .withCredentialsImport?.('credentials.username')
+                .withCredentialsImport?.('credentials.username', passwordManagerPromo)
                 .applyTo(page);
 
             // Pretend we're running in a top-frame scenario
@@ -133,6 +137,11 @@ test.describe('Import credentials prompt', () => {
 
             const overlay = overlayPage(page);
             await overlay.navigate();
+            return overlay;
+        }
+
+        test('when credentials import prompt is clicked, native API call is made', async ({ page }) => {
+            const overlay = await openImportPrompt(page);
             await overlay.clickButtonWithText('Import passwords to DuckDuckGo');
 
             const webkitCalls = await mockedCalls(page, { names: ['startCredentialsImportFlow'], minCount: 1 });
@@ -141,35 +150,69 @@ test.describe('Import credentials prompt', () => {
         });
 
         test('when dismiss prompt is clicked, native API call is made', async ({ page }) => {
-            await forwardConsoleMessages(page);
-            await createWebkitMocks()
-                .withAvailableInputTypes(
-                    createAvailableInputTypes({
-                        credentials: {
-                            username: false,
-                            password: false,
-                        },
-                        credentialsImport: true,
-                    }),
-                )
-                .withCredentialsImport?.('credentials.username')
-                .applyTo(page);
-
-            // Pretend we're running in a top-frame scenario
-            await createAutofillScript()
-                .replaceAll(macosContentScopeReplacements())
-                .replace('isTopFrame', true)
-                .replace('supportsTopFrame', true)
-                .platform('macos')
-                .applyTo(page);
-
-            const overlay = overlayPage(page);
-            await overlay.navigate();
+            const overlay = await openImportPrompt(page);
             await overlay.clickButtonWithText("Don't Show Again");
 
             const webkitCalls = await mockedCalls(page, { names: ['credentialsImportFlowPermanentlyDismissed'], minCount: 1 });
             await expect(webkitCalls.length).toBeGreaterThanOrEqual(1);
             await overlay.assertCloseAutofillParent();
+        });
+
+        test.describe('password manager promo row', () => {
+            test('when there is no promo, the promo row is not shown', async ({ page }) => {
+                const overlay = await openImportPrompt(page);
+
+                await overlay.assertTooltipOpen('Import passwords to DuckDuckGo');
+                await overlay.assertTextNotPresent('Add a Password Manager Extension');
+            });
+
+            test('when the promo is discover, the discover row is shown', async ({ page }) => {
+                const overlay = await openImportPrompt(page, { kind: 'discover' });
+                await overlay.assertPasswordManagerPromoRow({
+                    heading: 'Add a Password Manager Extension',
+                    text: 'Use 1Password, Bitwarden, and more in DuckDuckGo',
+                });
+            });
+
+            test('when the promo is install, the row shows the extension name and icon', async ({ page }) => {
+                const iconUri = 'https://example.com/icon.png';
+                // Serve a blank image, so the icon loads instead of falling back to the generic one
+                await page.route(iconUri, (route) =>
+                    route.fulfill({
+                        contentType: 'image/svg+xml',
+                        body: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"></svg>',
+                    }),
+                );
+                const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '<b>1Password</b>', iconUri });
+
+                // The extension name is escaped, so the tags show up as text instead of being rendered as markup
+                await overlay.assertPasswordManagerPromoRow({
+                    heading: 'Add the <b>1Password</b> Extension',
+                    text: 'You use <b>1Password</b> in Chrome',
+                    iconUri,
+                });
+            });
+
+            test('when the install icon fails to load, the generic icon is shown', async ({ page }) => {
+                const iconUri = 'https://example.com/missing.png';
+                await page.route(iconUri, (route) => route.fulfill({ status: 404 }));
+                const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '1Password', iconUri });
+
+                await overlay.assertPasswordManagerPromoRow({
+                    heading: 'Add the 1Password Extension',
+                    text: 'You use 1Password in Chrome',
+                });
+            });
+
+            test('when the promo row is clicked, native API call is made', async ({ page }) => {
+                const overlay = await openImportPrompt(page, { kind: 'discover' });
+                await overlay.clickButtonWithText('Add a Password Manager Extension');
+
+                await overlay.assertCallHappenedTimes('openPasswordManagerPromo', 1);
+                await overlay.assertCloseAutofillParent();
+                const importCalls = await mockedCalls(page, { names: ['startCredentialsImportFlow'], minCount: 0 });
+                expect(importCalls).toHaveLength(0);
+            });
         });
     });
 });

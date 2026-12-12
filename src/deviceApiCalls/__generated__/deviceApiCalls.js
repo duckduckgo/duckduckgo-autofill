@@ -177,6 +177,12 @@ export class StartCredentialsImportFlowCall extends DeviceApiCall {
   method = "startCredentialsImportFlow"
 }
 /**
+ * @extends {DeviceApiCall<any, any>} 
+ */
+export class OpenPasswordManagerPromoCall extends DeviceApiCall {
+  method = "openPasswordManagerPromo"
+}
+/**
  * @extends {DeviceApiCall<any, getCreditCardResultSchema>} 
  */
 export class GetCreditCardCall extends DeviceApiCall {

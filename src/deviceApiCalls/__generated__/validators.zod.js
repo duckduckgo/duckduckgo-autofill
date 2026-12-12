@@ -176,7 +176,14 @@ export const availableInputTypesSchema = z.object({
     }).optional(),
     email: z.boolean().optional(),
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
-    credentialsImport: z.boolean().optional()
+    credentialsImport: z.boolean().optional(),
+    passwordManagerPromo: z.union([z.object({
+            kind: z.literal("discover")
+        }), z.object({
+            kind: z.literal("install"),
+            extensionName: z.string(),
+            iconUri: z.string()
+        })]).optional().nullable()
 });
 
 export const genericErrorSchema = z.object({
@@ -242,7 +249,14 @@ export const availableInputTypes1Schema = z.object({
     }).optional(),
     email: z.boolean().optional(),
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
-    credentialsImport: z.boolean().optional()
+    credentialsImport: z.boolean().optional(),
+    passwordManagerPromo: z.union([z.object({
+            kind: z.literal("discover")
+        }), z.object({
+            kind: z.literal("install"),
+            extensionName: z.string(),
+            iconUri: z.string()
+        })]).optional().nullable()
 });
 
 export const getAutofillInitDataResponseSchema = z.object({
@@ -467,6 +481,7 @@ export const apiSchema = z.object({
     openManageCreditCards: z.record(z.unknown()).optional(),
     openManageIdentities: z.record(z.unknown()).optional(),
     startCredentialsImportFlow: z.record(z.unknown()).optional(),
+    openPasswordManagerPromo: z.record(z.unknown()).optional(),
     getCreditCard: z.record(z.unknown()).and(z.object({
         id: z.literal("getCreditCardResponse").optional(),
         paramValidator: getCreditCardParamSchema.optional(),

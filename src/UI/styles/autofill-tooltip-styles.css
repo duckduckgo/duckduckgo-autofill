@@ -445,6 +445,28 @@ which has its own box-shadow and border-radius settings.
     -webkit-mask-image: url('../img/key-import.svg');
     mask-image: url('../img/key-import.svg');
 }
+.tooltip__button--password-manager-promo::before {
+    background-color: var(--icon-color);
+    -webkit-mask-image: url('../img/extensions.svg');
+    mask-image: url('../img/extensions.svg');
+}
+/* The install offer shows the extension's own icon in place of the masked one */
+.tooltip__button--password-manager-promo--install::before {
+    display: none;
+}
+.tooltip__button__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin: 0 8px;
+}
+.tooltip__button__icon img {
+    width: 16px;
+    height: 16px;
+}
 .tooltip__button--totp::before {
     background-color: var(--icon-color);
     -webkit-mask-image: url('../img/totp.svg');
@@ -493,6 +515,7 @@ which has its own box-shadow and border-radius settings.
     .tooltip__button--data--credentials__new::before,
     .tooltip__button--data--identities:not(#personalAddress):not(#privateAddress):not(#incontextSignup)::before,
     .tooltip__button--credentials-import::before,
+    .tooltip__button--password-manager-promo::before,
     .tooltip__button--totp::before {
         background-color: var(--icon-color-dark);
     }
@@ -503,12 +526,14 @@ which has its own box-shadow and border-radius settings.
 .tooltip__button--data--credentials__new:is(:hover, .currentFocus)::before,
 .tooltip__button--data--identities:not(#personalAddress):not(#privateAddress):not(#incontextSignup):is(:hover, .currentFocus)::before,
 .tooltip__button--credentials-import:is(:hover, .currentFocus)::before,
+.tooltip__button--password-manager-promo:is(:hover, .currentFocus)::before,
 .tooltip__button--totp:is(:hover, .currentFocus)::before,
 .tooltip__button--data--credentials:not(.tooltip__button--data--bitwarden):active::before,
 .tooltip__button--data--credentials__current:not(.tooltip__button--data--bitwarden):active::before,
 .tooltip__button--data--credentials__new:active::before,
 .tooltip__button--data--identities:not(#personalAddress):not(#privateAddress):not(#incontextSignup):active::before,
 .tooltip__button--credentials-import:active::before,
+.tooltip__button--password-manager-promo:active::before,
 .tooltip__button--totp:active::before {
     background-color: var(--hover-color-primary);
 }
@@ -519,12 +544,14 @@ which has its own box-shadow and border-radius settings.
     .tooltip__button--data--credentials__new:is(:hover, .currentFocus)::before,
     .tooltip__button--data--identities:not(#personalAddress):not(#privateAddress):not(#incontextSignup):is(:hover, .currentFocus)::before,
     .tooltip__button--credentials-import:is(:hover, .currentFocus)::before,
+    .tooltip__button--password-manager-promo:is(:hover, .currentFocus)::before,
     .tooltip__button--totp:is(:hover, .currentFocus)::before,
     .tooltip__button--data--credentials:not(.tooltip__button--data--bitwarden):active::before,
     .tooltip__button--data--credentials__current:not(.tooltip__button--data--bitwarden):active::before,
     .tooltip__button--data--credentials__new:active::before,
     .tooltip__button--data--identities:not(#personalAddress):not(#privateAddress):not(#incontextSignup):active::before,
     .tooltip__button--credentials-import:active::before,
+    .tooltip__button--password-manager-promo:active::before,
     .tooltip__button--totp:active::before {
         background-color: var(--hover-color-primary-dark);
     }
