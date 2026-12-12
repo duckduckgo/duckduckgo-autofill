@@ -43,6 +43,12 @@ jobs:
             - name: Install Playwright Browsers
               run: npx playwright install --with-deps chromium
 
+            # THROWAWAY EXPERIMENT, NOT FOR MERGING: which OS and font files this runner has
+            - name: Font experiment - OS and font file versions
+              run: |
+                  sw_vers
+                  shasum -a 256 /System/Library/Fonts/Supplemental/Arial.ttf /System/Library/Fonts/Menlo.ttc /System/Library/Fonts/SFNS.ttf node_modules/@duckduckgo/privacy-test-pages/features/fonts/ProximaNova-Reg-webfont.woff2 || true
+
             - run: npm run test:screenshots
 
             - uses: actions/upload-artifact@v4
