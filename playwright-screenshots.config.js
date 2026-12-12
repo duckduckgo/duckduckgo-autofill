@@ -2,8 +2,7 @@
 const { devices } = require('@playwright/test');
 
 /**
- * The port of the local web server. Set AUTOFILL_TEST_PORT to run the tests of
- * several checkouts (git worktrees, for example) at the same time, one port each.
+ * The port of the local web server. Pass different AUTOFILL_TEST_PORT to run parallel tests for several checkouts (e.g. git worktrees).
  */
 const port = Number(process.env.AUTOFILL_TEST_PORT) || 3210;
 
