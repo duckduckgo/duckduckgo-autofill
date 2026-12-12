@@ -149,8 +149,20 @@ npm run test:screenshots -- --project=macos
 
 A local run uses a free port of its own, so `AUTOFILL_TEST_PORT` is not needed.
 
-Don't update the committed baselines from your machine: they would not match on CI. When a UI change is intended, run
-the `Update Screenshots on a PR` workflow on your PR. It commits the new baselines.
+### When you change the UI on purpose
+
+1. The local run fails. That is the expected result: check that the diff images show the change you meant.
+2. Push. The `screenshot-tests` check on your PR fails, because the committed baselines are now outdated.
+3. Run the `Update Screenshots on a PR` workflow with your PR number, from the Actions tab or with
+   `gh workflow run screenshot-tests-update.yml -f pr_number=<number>`. It commits the new baselines to your PR.
+
+Don't update the committed baselines from your machine (`npm run test:screenshots:update`): they would not match on CI.
+
+### Why it works this way
+
+We tried a simpler setup, with one set of baselines for everyone and all text in a fixed font (Arial). CI and a Mac
+then match almost exactly, but Windows and Linux machines still don't: they have a different Arial or none, and draw
+text differently. Comparing with a baseline from the same machine works everywhere.
 
 ---
 
