@@ -174,7 +174,7 @@ test.describe('Import credentials prompt', () => {
                 });
             });
 
-            test('when the promo is install, the row shows the extension name and icon', async ({ page }) => {
+            test('when the promo is install, the row shows the extension name, browser name and icon', async ({ page }) => {
                 const iconUri = 'https://example.com/icon.png';
                 // Serve a blank image, so the icon loads instead of falling back to the generic one
                 await page.route(iconUri, (route) =>
@@ -183,12 +183,17 @@ test.describe('Import credentials prompt', () => {
                         body: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"></svg>',
                     }),
                 );
-                const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '<b>1Password</b>', iconUri });
+                const overlay = await openImportPrompt(page, {
+                    kind: 'install',
+                    extensionName: '<b>1Password</b>',
+                    iconUri,
+                    browserName: '<i>Microsoft Edge</i>',
+                });
 
-                // The extension name is escaped, so the tags show up as text instead of being rendered as markup
+                // The names are escaped, so the tags show up as text instead of being rendered as markup
                 await overlay.assertPasswordManagerPromoRow({
                     heading: 'Add the <b>1Password</b> Extension',
-                    text: 'You use <b>1Password</b> in Chrome',
+                    text: 'You use <b>1Password</b> in <i>Microsoft Edge</i>',
                     iconUri,
                 });
             });
@@ -196,11 +201,16 @@ test.describe('Import credentials prompt', () => {
             test('when the install icon fails to load, the generic icon is shown', async ({ page }) => {
                 const iconUri = 'https://example.com/missing.png';
                 await page.route(iconUri, (route) => route.fulfill({ status: 404 }));
-                const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '1Password', iconUri });
+                const overlay = await openImportPrompt(page, {
+                    kind: 'install',
+                    extensionName: '1Password',
+                    iconUri,
+                    browserName: 'Google Chrome',
+                });
 
                 await overlay.assertPasswordManagerPromoRow({
                     heading: 'Add the 1Password Extension',
-                    text: 'You use 1Password in Chrome',
+                    text: 'You use 1Password in Google Chrome',
                 });
             });
 

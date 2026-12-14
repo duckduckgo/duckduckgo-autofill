@@ -524,6 +524,10 @@ export interface AvailableInputTypes {
         kind: "install";
         extensionName: string;
         iconUri: string;
+        /**
+         * Name of the browser the user has the extension in, e.g. 'Google Chrome'
+         */
+        browserName: string;
       };
 }
 export interface GenericError {
@@ -680,6 +684,10 @@ export interface AvailableInputTypes1 {
         kind: "install";
         extensionName: string;
         iconUri: string;
+        /**
+         * Name of the browser the user has the extension in, e.g. 'Google Chrome'
+         */
+        browserName: string;
       };
 }
 export interface GetAutofillInitDataResponse {

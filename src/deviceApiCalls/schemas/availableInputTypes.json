@@ -138,9 +138,13 @@
             },
             "iconUri": {
               "type": "string"
+            },
+            "browserName": {
+              "type": "string",
+              "description": "Name of the browser the user has the extension in, e.g. 'Google Chrome'"
             }
           },
-          "required": ["kind", "extensionName", "iconUri"]
+          "required": ["kind", "extensionName", "iconUri", "browserName"]
         }
       ]
     }

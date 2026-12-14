@@ -10951,8 +10951,8 @@ var autofill_default6 = {
     note: "Label that when clicked, opens the store page of a password manager browser extension. The placeholder 'name' is the password manager's brand name, e.g. 'Add the 1Password Extension'."
   },
   passwordManagerPromoInstallText: {
-    title: "You use {name} in Chrome",
-    note: "Subtitle explaining why the extension is suggested: the user has it installed in the Chrome browser. The placeholder 'name' is the password manager's brand name, e.g. 'You use 1Password in Chrome'. Chrome is a brand name and must not be translated."
+    title: "You use {name} in {browser}",
+    note: "Subtitle explaining why the extension is suggested: the user has it installed in another browser. The placeholder 'name' is the password manager's brand name and 'browser' is that browser's name, e.g. 'You use 1Password in Google Chrome'. Both are brand names and must not be translated."
   },
   expiry: {
     title: "Expiry",
@@ -14625,12 +14625,13 @@ ${this.options.css}
 function passwordManagerPromoRow(t, promo) {
   if (promo.kind === "install") {
     const name = escapeXML(promo.extensionName);
+    const browser = escapeXML(promo.browserName);
     return `
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo tooltip__button--password-manager-promo--install js-password-manager-promo">
             <span class="tooltip__button__icon js-password-manager-promo-icon"><img src="${escapeXML(promo.iconUri)}" alt="" /></span>
             <span class="tooltip__button__text-container">
                 <span class="label label--medium">${t("autofill:passwordManagerPromoInstallHeading", { name })}</span>
-                <span class="label label--small">${t("autofill:passwordManagerPromoInstallText", { name })}</span>
+                <span class="label label--small">${t("autofill:passwordManagerPromoInstallText", { name, browser })}</span>
             </span>
         </button>`;
   }

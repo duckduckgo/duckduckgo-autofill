@@ -110,8 +110,8 @@
     "note": "Label that when clicked, opens the store page of a password manager browser extension. The placeholder 'name' is the password manager's brand name, e.g. 'Add the 1Password Extension'."
   },
   "passwordManagerPromoInstallText": {
-    "title": "You use {name} in Chrome",
-    "note": "Subtitle explaining why the extension is suggested: the user has it installed in the Chrome browser. The placeholder 'name' is the password manager's brand name, e.g. 'You use 1Password in Chrome'. Chrome is a brand name and must not be translated."
+    "title": "You use {name} in {browser}",
+    "note": "Subtitle explaining why the extension is suggested: the user has it installed in another browser. The placeholder 'name' is the password manager's brand name and 'browser' is that browser's name, e.g. 'You use 1Password in Google Chrome'. Both are brand names and must not be translated."
   },
   "expiry" : {
     "title" : "Expiry",

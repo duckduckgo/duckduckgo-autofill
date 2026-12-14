@@ -232,6 +232,7 @@ const importTooltips = [
             kind: 'install',
             extensionName: '1Password',
             iconUri: 'https://staticcdn.duckduckgo.com/d5c04536-5379-4709-8d19-d13fdd456ff6/extensions-test/onepassword-128.png',
+            browserName: 'Chrome',
         },
     },
 ];

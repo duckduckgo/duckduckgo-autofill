@@ -182,7 +182,8 @@ export const availableInputTypesSchema = z.object({
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),
-            iconUri: z.string()
+            iconUri: z.string(),
+            browserName: z.string()
         })]).optional().nullable()
 });
 
@@ -255,7 +256,8 @@ export const availableInputTypes1Schema = z.object({
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),
-            iconUri: z.string()
+            iconUri: z.string(),
+            browserName: z.string()
         })]).optional().nullable()
 });
 

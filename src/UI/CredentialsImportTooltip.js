@@ -13,12 +13,13 @@ import { escapeXML } from '../autofill-utils.js';
 function passwordManagerPromoRow(t, promo) {
     if (promo.kind === 'install') {
         const name = escapeXML(promo.extensionName);
+        const browser = escapeXML(promo.browserName);
         return `
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo tooltip__button--password-manager-promo--install js-password-manager-promo">
             <span class="tooltip__button__icon js-password-manager-promo-icon"><img src="${escapeXML(promo.iconUri)}" alt="" /></span>
             <span class="tooltip__button__text-container">
                 <span class="label label--medium">${t('autofill:passwordManagerPromoInstallHeading', { name })}</span>
-                <span class="label label--small">${t('autofill:passwordManagerPromoInstallText', { name })}</span>
+                <span class="label label--small">${t('autofill:passwordManagerPromoInstallText', { name, browser })}</span>
             </span>
         </button>`;
     }
