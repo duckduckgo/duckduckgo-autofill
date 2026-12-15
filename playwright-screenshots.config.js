@@ -2,6 +2,11 @@
 const { devices } = require('@playwright/test');
 
 /**
+ * The port of the local web server. Pass different AUTOFILL_TEST_PORT to run parallel tests for several checkouts (e.g. git worktrees).
+ */
+const port = Number(process.env.AUTOFILL_TEST_PORT) || 3210;
+
+/**
  * Playwright configuration for screenshot tests.
  * Uses a desktop viewport for all platforms since debug-ui is a test harness.
  *
@@ -34,7 +39,7 @@ const config = {
     /* Shared settings for all the projects below. */
     use: {
         /* Base URL to use in actions like `await page.goto('/')`. */
-        baseURL: 'http://localhost:3210',
+        baseURL: `http://localhost:${port}`,
         /* Collect trace when retrying the failed test. */
         trace: 'on-first-retry',
         /* Viewport width for consistent rendering */
@@ -42,9 +47,10 @@ const config = {
     },
     /* Let Playwright start/stop the server for us */
     webServer: {
-        port: 3210,
+        port,
         reuseExistingServer: true,
-        command: 'DEBUG_UI=true npm run build && npm run serve',
+        // the same server as `npm run serve`, on the chosen port
+        command: `DEBUG_UI=true npm run build && npx http-server -c-1 --port ${port} ./`,
         ignoreHTTPSErrors: true,
     },
     /* Configure snapshot paths per-platform */
