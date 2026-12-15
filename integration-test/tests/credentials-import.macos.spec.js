@@ -2,6 +2,7 @@ import { createAutofillScript, forwardConsoleMessages, mockedCalls } from '../he
 import { createWebkitMocks, macosContentScopeReplacements } from '../helpers/mocks.webkit.js';
 import { createAvailableInputTypes } from '../helpers/utils.js';
 import { expect, test as base } from '@playwright/test';
+import { testContext } from '../helpers/test-context.js';
 import { loginPage } from '../helpers/pages/loginPage.js';
 import { overlayPage } from '../helpers/pages/overlayPage.js';
 import { signupPage } from '../helpers/pages/signupPage.js';
@@ -10,7 +11,7 @@ import { loginWithIdentityPage } from '../helpers/pages/loginWithIdentityPage.js
 /**
  *  Tests for credentials import promotion prompt on macos
  */
-const test = base.extend({});
+const test = testContext(base);
 
 test.describe('Import credentials prompt', () => {
     test('when credentialsImport is true, input is identities.firstName, credentials import prompt is not shown', async ({ page }) => {

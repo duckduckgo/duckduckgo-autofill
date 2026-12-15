@@ -1,6 +1,7 @@
 import { createAutofillScript, forwardConsoleMessages } from '../helpers/harness.js';
 import { createWebkitMocks, macosContentScopeReplacements } from '../helpers/mocks.webkit.js';
 import { test as base } from '@playwright/test';
+import { testContext } from '../helpers/test-context.js';
 import { createAvailableInputTypes } from '../helpers/utils.js';
 import { constants } from '../helpers/mocks.js';
 import { passwordUpdatePage } from '../helpers/pages/passwordUpdatePage.js';
@@ -8,7 +9,7 @@ import { passwordUpdatePage } from '../helpers/pages/passwordUpdatePage.js';
 /**
  *  Tests for various auto-fill scenarios on macos
  */
-const test = base.extend({});
+const test = testContext(base);
 
 const { personalAddress } = constants.fields.email;
 const password = '123456';
