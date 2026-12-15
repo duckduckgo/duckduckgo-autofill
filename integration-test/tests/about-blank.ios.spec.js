@@ -1,5 +1,8 @@
-import { test } from '@playwright/test';
+import { test as base } from '@playwright/test';
+import { testContext } from '../helpers/test-context.js';
 import { aboutBlankPage } from '../helpers/pages/aboutBlankPage.js';
+
+const test = testContext(base);
 
 test.describe('Autofill in about:blank frames (iOS)', () => {
     test('only about:blank frames wait for content', async ({ page }) => {
