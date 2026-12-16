@@ -564,5 +564,6 @@
   { "html": "autodesk_signup.html" },
   { "html": "asana_project-title.html" },
   { "html": "instalogik_pl_login.html", "title": "Konkurs InstaLogik" },
-  { "html": "mbank_pl_login.html", "title": "mBank serwis transakcyjny" }
+  { "html": "mbank_pl_login.html", "title": "mBank serwis transakcyjny" },
+  { "html": "vinted_pl_login.html" }
 ]
