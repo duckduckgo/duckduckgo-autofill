@@ -23,6 +23,12 @@ export function overlayPage(page) {
             await button.click({ force: true });
         }
 
+        async dismissPasswordManagerPromoRow() {
+            const button = page.getByRole('button', { name: 'Dismiss' });
+            await addTopAutofillMouseFocus(page, button);
+            await button.click({ force: true });
+        }
+
         /**
          * When we're in an overlay, 'closeAutofillParent' should not be called.
          * @params {string} callName
@@ -84,7 +90,7 @@ export function overlayPage(page) {
         }
 
         async assertCallHappenedTimes(callName, times) {
-            const calls = await mockedCalls(page, { names: [callName] });
+            const calls = await mockedCalls(page, { names: [callName], minCount: times });
             expect(calls.length).toBe(times);
         }
 

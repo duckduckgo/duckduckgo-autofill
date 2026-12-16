@@ -484,6 +484,7 @@ export const apiSchema = z.object({
     openManageIdentities: z.record(z.unknown()).optional(),
     startCredentialsImportFlow: z.record(z.unknown()).optional(),
     openPasswordManagerPromo: z.record(z.unknown()).optional(),
+    passwordManagerPromoDismissed: z.record(z.unknown()).optional(),
     getCreditCard: z.record(z.unknown()).and(z.object({
         id: z.literal("getCreditCardResponse").optional(),
         paramValidator: getCreditCardParamSchema.optional(),

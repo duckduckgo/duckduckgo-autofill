@@ -183,6 +183,12 @@ export class OpenPasswordManagerPromoCall extends DeviceApiCall {
   method = "openPasswordManagerPromo"
 }
 /**
+ * @extends {DeviceApiCall<any, any>} 
+ */
+export class PasswordManagerPromoDismissedCall extends DeviceApiCall {
+  method = "passwordManagerPromoDismissed"
+}
+/**
  * @extends {DeviceApiCall<any, getCreditCardResultSchema>} 
  */
 export class GetCreditCardCall extends DeviceApiCall {

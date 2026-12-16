@@ -105,6 +105,10 @@
     "title": "Extensions like {name} now work in DuckDuckGo",
     "note": "Subtitle under 'Add a password manager'. The placeholder 'name' is the brand name of a password manager extension, e.g. 'Extensions like 1Password now work in DuckDuckGo'. It must not be translated."
   },
+  "passwordManagerPromoDismiss": {
+    "title": "Dismiss",
+    "note": "Accessible label of the close button on the 'Add a password manager' row. Clicking it hides the row."
+  },
   "expiry" : {
     "title" : "Expiry",
     "note" : "Label that indicates the expiration date of credit cards."
