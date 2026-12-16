@@ -404,7 +404,7 @@ const matchingConfiguration = {
                         // French
                         '|se (dé)?connecter|(dé)?connexion|récupérer ((mon|ton|votre|le) )?mot de passe|mot de passe (oublié|perdu)' +
                         // Spanish
-                        '|clave(?! su)|olvidó su (clave|contraseña)|.*sesión|conect(arse|ado)|conéctate|acce(de|so)|entrar' +
+                        '|clave(?! su)|olvidó su (clave|contraseña)|sesión|conect(arse|ado)|conéctate|acce(de|so)|entrar' +
                         // Swedish
                         '|logga (in|ut)|avprenumerera|avregistrera|glömt lösenord|återställ lösenord',
                 },
