@@ -10937,21 +10937,13 @@ Source: "${matchedFrom}"`;
       title: "Quickly and securely transfer your passwords from another browser or password manager.",
       note: "Subtitle that explains the purpose of the import dialog"
     },
-    passwordManagerPromoDiscoverHeading: {
-      title: "Add a Password Manager Extension",
+    passwordManagerPromoHeading: {
+      title: "Add a password manager",
       note: "Label that when clicked, opens the browser's extensions settings so the user can add a third-party password manager extension"
     },
-    passwordManagerPromoDiscoverText: {
-      title: "Use 1Password, Bitwarden, and more in DuckDuckGo",
-      note: "Subtitle under 'Add a Password Manager Extension'. 1Password and Bitwarden are brand names of password managers and must not be translated."
-    },
-    passwordManagerPromoInstallHeading: {
-      title: "Add the {name} Extension",
-      note: "Label that when clicked, opens the store page of a password manager browser extension. The placeholder 'name' is the password manager's brand name, e.g. 'Add the 1Password Extension'."
-    },
-    passwordManagerPromoInstallText: {
-      title: "You use {name} in Chrome",
-      note: "Subtitle explaining why the extension is suggested: the user has it installed in the Chrome browser. The placeholder 'name' is the password manager's brand name, e.g. 'You use 1Password in Chrome'. Chrome is a brand name and must not be translated."
+    passwordManagerPromoText: {
+      title: "Extensions like {name} now work in DuckDuckGo",
+      note: "Subtitle under 'Add a password manager'. The placeholder 'name' is the brand name of a password manager extension, e.g. 'Extensions like 1Password now work in DuckDuckGo'. It must not be translated."
     },
     expiry: {
       title: "Expiry",
@@ -14628,16 +14620,16 @@ ${this.options.css}
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo tooltip__button--password-manager-promo--install js-password-manager-promo">
             <span class="tooltip__button__icon js-password-manager-promo-icon"><img src="${escapeXML(promo.iconUri)}" alt="" /></span>
             <span class="tooltip__button__text-container">
-                <span class="label label--medium">${t("autofill:passwordManagerPromoInstallHeading", { name })}</span>
-                <span class="label label--small">${t("autofill:passwordManagerPromoInstallText", { name })}</span>
+                <span class="label label--medium">${t("autofill:passwordManagerPromoHeading")}</span>
+                <span class="label label--small">${t("autofill:passwordManagerPromoText", { name })}</span>
             </span>
         </button>`;
     }
     return `
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo js-password-manager-promo">
             <span class="tooltip__button__text-container">
-                <span class="label label--medium">${t("autofill:passwordManagerPromoDiscoverHeading")}</span>
-                <span class="label label--small">${t("autofill:passwordManagerPromoDiscoverText")}</span>
+                <span class="label label--medium">${t("autofill:passwordManagerPromoHeading")}</span>
+                <span class="label label--small">${t("autofill:passwordManagerPromoText", { name: "1Password" })}</span>
             </span>
         </button>`;
   }

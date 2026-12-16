@@ -164,14 +164,14 @@ test.describe('Import credentials prompt', () => {
                 const overlay = await openImportPrompt(page);
 
                 await overlay.assertTooltipOpen('Import passwords to DuckDuckGo');
-                await overlay.assertTextNotPresent('Add a Password Manager Extension');
+                await overlay.assertTextNotPresent('Add a password manager');
             });
 
             test('when the promo is discover, the discover row is shown', async ({ page }) => {
                 const overlay = await openImportPrompt(page, { kind: 'discover' });
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add a Password Manager Extension',
-                    text: 'Use 1Password, Bitwarden, and more in DuckDuckGo',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like 1Password now work in DuckDuckGo',
                 });
             });
 
@@ -188,8 +188,8 @@ test.describe('Import credentials prompt', () => {
 
                 // The extension name is escaped, so the tags show up as text instead of being rendered as markup
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add the <b>1Password</b> Extension',
-                    text: 'You use <b>1Password</b> in Chrome',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like <b>1Password</b> now work in DuckDuckGo',
                     iconUri,
                 });
             });
@@ -200,14 +200,14 @@ test.describe('Import credentials prompt', () => {
                 const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '1Password', iconUri });
 
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add the 1Password Extension',
-                    text: 'You use 1Password in Chrome',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like 1Password now work in DuckDuckGo',
                 });
             });
 
             test('when the promo row is clicked, native API call is made', async ({ page }) => {
                 const overlay = await openImportPrompt(page, { kind: 'discover' });
-                await overlay.clickButtonWithText('Add a Password Manager Extension');
+                await overlay.clickButtonWithText('Add a password manager');
 
                 await overlay.assertCallHappenedTimes('openPasswordManagerPromo', 1);
                 await overlay.assertCloseAutofillParent();
