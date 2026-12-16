@@ -1,0 +1,21 @@
+<!-- https://instalogik.pl/?page=login -->
+<div id="login_div">
+    <h2>Logowanie</h2>
+    <form method="post" action="index.php" enctype="multipart/form-data">
+        <input type="hidden" name="redirect" value="">
+        <input type="hidden" name="code" value="">
+        <div id="login_form">
+            <input type="hidden" name="action" value="login">
+            <div class="form-group">
+                <input type="text" class="form-control" name="username" placeholder="Nazwa użytkownika" required="" data-manual-scoring="username"><br>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="password" placeholder="Hasło" required="" data-manual-scoring="password.current"><br>
+            </div>
+            <div class="button_group" id="login_button">
+                <input type="submit" class="btn btn-primary btn-lg" name="login" value="Zaloguj się" data-manual-submit="">
+            </div>
+            <a href="/index.php?page=password_forgotten">Nie pamiętasz hasła?</a>
+        </div>
+    </form>
+</div>
