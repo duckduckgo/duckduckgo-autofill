@@ -168,7 +168,7 @@ test.describe('Import credentials prompt', () => {
             });
 
             test('when the promo is discover, the discover row is shown', async ({ page }) => {
-                const overlay = await openImportPrompt(page, { kind: 'discover' });
+                const overlay = await openImportPrompt(page, { kind: 'discover', extensionName: '1Password' });
                 await overlay.assertPasswordManagerPromoRow({
                     heading: 'Add a password manager',
                     text: 'Extensions like 1Password now work in DuckDuckGo',
@@ -206,7 +206,7 @@ test.describe('Import credentials prompt', () => {
             });
 
             test('when the promo row is clicked, native API call is made', async ({ page }) => {
-                const overlay = await openImportPrompt(page, { kind: 'discover' });
+                const overlay = await openImportPrompt(page, { kind: 'discover', extensionName: '1Password' });
                 await overlay.clickButtonWithText('Add a password manager');
 
                 await overlay.assertCallHappenedTimes('openPasswordManagerPromo', 1);

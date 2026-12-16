@@ -178,7 +178,8 @@ export const availableInputTypesSchema = z.object({
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
     credentialsImport: z.boolean().optional(),
     passwordManagerPromo: z.union([z.object({
-            kind: z.literal("discover")
+            kind: z.literal("discover"),
+            extensionName: z.string()
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),
@@ -251,7 +252,8 @@ export const availableInputTypes1Schema = z.object({
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
     credentialsImport: z.boolean().optional(),
     passwordManagerPromo: z.union([z.object({
-            kind: z.literal("discover")
+            kind: z.literal("discover"),
+            extensionName: z.string()
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),

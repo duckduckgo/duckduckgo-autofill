@@ -14614,8 +14614,8 @@ ${this.options.css}
 
   // src/UI/CredentialsImportTooltip.js
   function passwordManagerPromoRow(t, promo) {
+    const name = escapeXML(promo.extensionName);
     if (promo.kind === "install") {
-      const name = escapeXML(promo.extensionName);
       return `
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo tooltip__button--password-manager-promo--install js-password-manager-promo">
             <span class="tooltip__button__icon js-password-manager-promo-icon"><img src="${escapeXML(promo.iconUri)}" alt="" /></span>
@@ -14629,7 +14629,7 @@ ${this.options.css}
         <button class="tooltip__button tooltip__button--data tooltip__button--password-manager-promo js-password-manager-promo">
             <span class="tooltip__button__text-container">
                 <span class="label label--medium">${t("autofill:passwordManagerPromoHeading")}</span>
-                <span class="label label--small">${t("autofill:passwordManagerPromoText", { name: "1Password" })}</span>
+                <span class="label label--small">${t("autofill:passwordManagerPromoText", { name })}</span>
             </span>
         </button>`;
   }

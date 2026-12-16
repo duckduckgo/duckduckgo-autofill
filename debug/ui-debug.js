@@ -222,7 +222,7 @@ const importTooltips = [
         type: 'import',
         title: 'import with password manager discover row',
         marginBottom: 195,
-        passwordManagerPromo: { kind: 'discover' },
+        passwordManagerPromo: { kind: 'discover', extensionName: '1Password' },
     },
     {
         type: 'import',

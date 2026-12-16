@@ -519,6 +519,10 @@ export interface AvailableInputTypes {
     | null
     | {
         kind: "discover";
+        /**
+         * A password manager the row names as an example
+         */
+        extensionName: string;
       }
     | {
         kind: "install";
@@ -675,6 +679,10 @@ export interface AvailableInputTypes1 {
     | null
     | {
         kind: "discover";
+        /**
+         * A password manager the row names as an example
+         */
+        extensionName: string;
       }
     | {
         kind: "install";
