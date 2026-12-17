@@ -289,7 +289,10 @@ const matchingConfiguration = {
                     forceUnknown: 'search|captcha|pin',
                 },
                 newPassword: {
-                    match: 'new|confirm|re.?(enter|type)|repeat|update\\b',
+                    match:
+                        'new|confirm|re.?(enter|type)|repeat|update\\b' +
+                        // Polish
+                        '|now(e|ego) has[łl]|(powtórz|potwierdź) has[łl]o|potwierdzenie (nowego )?has[łl]a',
                 },
                 currentPassword: {
                     match: 'current|old|previous|expired|existing',
@@ -312,7 +315,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|användarnamn|kontonamn|användar-id' +
                         // Polish
-                        '|u[żz]ytkownik|identyfikator|numer klienta',
+                        '|u[żz]ytkownik|identyfikator(?! podatkow)|numer klienta',
                     skip: 'phone|first.?name|last.?name',
                     forceUnknown:
                         'search|policy' +
@@ -416,7 +419,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|logga (in|ut)|avprenumerera|avregistrera|glömt lösenord|återställ lösenord' +
                         // Polish
-                        '|(za|wy)loguj|logowan|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|zresetuj) has[łl]o',
+                        '|(za|wy)loguj|logowan|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|z?resetuj) has[łl]o|odzyskiwanie has[łl]a',
                 },
                 signupRegex: {
                     match:
@@ -434,7 +437,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera|till kassan|gäst|köp|beställ|schemalägg|ny kund|(repetera|bekräfta) lösenord' +
                         // Polish
-                        '|rejestr(acja|uj)|załóż konto|utwórz|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj|\\bkup(uj)?\\b|zamów|nowy (klient|użytkownik)|(powtórz|potwierdź) has[łl]o|potwierdzenie has[łl]a',
+                        '|rejestr(acj[ai]|uj)|załóż konto|utwórz|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj|\\bkup(uj)?\\b|zamów|nowy (klient|użytkownik)|(powtórz|potwierdź) has[łl]o|potwierdzenie has[łl]a',
                 },
                 conservativeSignupRegex: {
                     match:
@@ -452,7 +455,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera' +
                         // Polish
-                        '|rejestr(acja|uj)|załóż konto|utwórz konto|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj',
+                        '|rejestr(acj[ai]|uj)|załóż konto|utwórz konto|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj',
                 },
                 resetPasswordLink: {
                     match:
@@ -470,7 +473,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|glömt lösenord|återställ lösenord' +
                         // Polish
-                        '|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|zresetuj) has[łl]o',
+                        '|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|z?resetuj) has[łl]o|odzyskiwanie has[łl]a',
                 },
                 loginProvidersRegex: {
                     match:
@@ -484,7 +487,7 @@ const matchingConfiguration = {
                         // French
                         '| avec ' +
                         // Polish
-                        '| przez ',
+                        '| przez | przy pomocy | za pomocą ',
                 },
                 passwordHintsRegex: {
                     match:
@@ -508,7 +511,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|skicka|bekräfta|spara|fortsätt|nästa|logga in|köp|handla|till kassan|registrera|donera' +
                         // Polish
-                        '|wyślij|potwierdź|zapisz|kontynuuj|dalej|następn|zaloguj|zarejestruj|\\bkup(uj)?\\b|zapłać|subskrybuj|wesprzyj',
+                        '|wyślij|potwierdź|zapisz|kontynuuj|dalej|następn|zaloguj|zarejestruj|\\bkup(uj)?\\b|zapłać|subskrybuj|wesprzyj|prześlij|zatwierdź',
                 },
                 submitButtonUnlikelyRegex: {
                     match:
@@ -526,7 +529,7 @@ const matchingConfiguration = {
                         // Swedish
                         '|avbryt|lösenord|visa|dölj|skirv ut|tillbaka|redan' +
                         // Polish
-                        '|anuluj|has[łl][oa](?![a-z])|pokaż|ukryj|drukuj|wstecz|powrót|wróć|zamknij|już',
+                        '|anuluj|has[łl][oa](?![a-z])|pokaż|ukryj|drukuj|wstecz|powrót|wróć|zamknij|(masz|posiadasz) już konto|czytaj dalej',
                 },
             },
         },
