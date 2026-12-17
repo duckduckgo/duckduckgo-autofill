@@ -1,0 +1,60 @@
+<!-- https://www.vinted.pl (login modal, HTML copied from the browser) -->
+<form method="post">
+    <div class="u-ui-margin-horizontal-large">
+        <h1 id="auth_modal_title" class="web_ui__Text__text web_ui__Text__heading web_ui__Text__center web_ui__Text__parent">
+            Zaloguj się</h1>
+        <div class="web_ui__Spacer__space-600 web_ui__Spacer__horizontal">
+        </div>
+    </div>
+    <div class="web_ui__Box__box web_ui__Box__outline-default web_ui__Box__overflow-visible web_ui__Box__width-parent web_ui__Box__height-content web_ui__Box__box--p-space-400">
+        <div data-bloom="true">
+            <div class="bloom:flex bloom:items-center bloom:box-border input-root">
+                <input id="username" class="bloom:flex-1 bloom:min-w-0 bloom:bg-transparent bloom:outline-none bloom:border-0 bloom:antialiased input-field" type="text" placeholder="Twój nick lub email" name="username" data-manual-scoring="username">
+            </div>
+        </div>
+    </div>
+    <div class="web_ui__Box__box web_ui__Box__outline-default web_ui__Box__overflow-visible web_ui__Box__width-parent web_ui__Box__height-content web_ui__Box__box--p-space-400">
+        <div data-bloom="true" class="password-wrapper">
+            <div class="bloom:flex bloom:items-center bloom:box-border password-root">
+                <input id="password" type="password" class="bloom:flex-1 bloom:min-w-0 bloom:bg-transparent bloom:outline-none bloom:border-0 password-field" placeholder="Hasło" name="password" data-manual-scoring="password.current">
+                <div class="bloom:self-stretch bloom:shrink-0 bloom:flex bloom:flex-col password-toggle-container">
+                    <button type="button" class="web_ui__Pressable__base web_ui__Pressable__button web_ui__Pressable__border-small web_ui__Pressable__block web_ui__Pressable__hover-default web_ui__Pressable__active-default web_ui__Pressable__focus-default" aria-label="Pokaż hasło">
+                        <span class="web_ui__Icon__icon web_ui__Icon__foreground-passive-neutral-subtle-idle" style="width:24px">
+                            <svg fill="none" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                                <path fill="currentColor" d="M12 5">
+                                </path>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="web_ui__Spacer__space-200 web_ui__Spacer__horizontal">
+    </div>
+    <div class="web_ui__Cell__cell web_ui__Cell__default" role="presentation">
+        <div class="web_ui__Cell__content">
+            <div class="web_ui__Cell__body">
+                <button type="submit" data-manual-submit="" class="web_ui__Button__button web_ui__Button__filled web_ui__Button__default web_ui__Button__primary web_ui__Button__truncated">
+                    <span class="web_ui__Button__content">
+                        <span class="web_ui__Button__label">Kontynuuj</span>
+                    </span>
+                </button>
+                <div class="web_ui__Spacer__space-600 web_ui__Spacer__horizontal">
+                </div>
+                <span class="web_ui__Text__text web_ui__Text__body web_ui__Text__center web_ui__Text__parent">
+                    <a data-testid="forgot-password-link" href="/member/login/reset_password" class="u-disable-underline">Nie
+                        pamiętasz hasła?</a>
+                </span>
+                <div class="web_ui__Spacer__space-600 web_ui__Spacer__horizontal">
+                </div>
+                <span class="web_ui__Text__text web_ui__Text__body web_ui__Text__center web_ui__Text__parent">
+                    <a class="u-disable-underline" href="/help/103" target="_blank" rel="noreferrer">Pojawił się
+                        problem?</a>
+                </span>
+                <div class="web_ui__Spacer__space-200 web_ui__Spacer__horizontal">
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
