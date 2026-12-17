@@ -14427,6 +14427,11 @@ function registerPasswordManagerPromoRow(tooltip, callbacks) {
   const promoButton = tooltip.shadow.querySelector(".js-password-manager-promo");
   if (!container || !promoButton) return;
   tooltip.registerClickableButton(promoButton, callbacks.onOpened);
+  const promoIcon = tooltip.shadow.querySelector(".js-password-manager-promo-icon");
+  promoIcon?.querySelector("img")?.addEventListener("error", () => {
+    promoIcon.remove();
+    promoButton.classList.remove("tooltip__button--password-manager-promo--install");
+  });
   const dismissButton = tooltip.shadow.querySelector(".js-password-manager-promo-dismiss");
   if (!dismissButton) return;
   tooltip.registerClickableButton(dismissButton, () => {
@@ -14438,11 +14443,6 @@ function registerPasswordManagerPromoRow(tooltip, callbacks) {
     tooltip.shadow.querySelector(".js-password-manager-promo-separator")?.remove();
     tooltip.setSize();
     tooltip.checkPosition();
-  });
-  const promoIcon = tooltip.shadow.querySelector(".js-password-manager-promo-icon");
-  promoIcon?.querySelector("img")?.addEventListener("error", () => {
-    promoIcon.remove();
-    promoButton.classList.remove("tooltip__button--password-manager-promo--install");
   });
 }
 

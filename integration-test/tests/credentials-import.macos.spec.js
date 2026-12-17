@@ -241,11 +241,11 @@ test.describe('Import credentials prompt', () => {
                 test('the promo row is shown between the logins and the manage button', async ({ page }) => {
                     await openSavedLogins(page);
 
-                    const rows = page.locator('.tooltip > button');
+                    const rows = page.locator('.tooltip > button, .js-password-manager-promo');
                     await expect(rows.nth(0)).toContainText('dax@duck.com');
                     await expect(rows.nth(1)).toContainText('Add a password manager');
                     await expect(rows.nth(1)).toContainText('Extensions like 1Password now work in DuckDuckGo');
-                    await expect(rows.nth(2)).toContainText('Manage passwords');
+                    await expect(rows.nth(2)).toContainText('Manage Passwords…');
                 });
 
                 test('when the promo row is clicked, native API call is made', async ({ page }) => {
@@ -266,7 +266,7 @@ test.describe('Import credentials prompt', () => {
                     await expect(page.locator('.tooltip > hr')).toHaveCount(1);
                     const rows = page.locator('.tooltip > button');
                     await expect(rows.nth(0)).toContainText('dax@duck.com');
-                    await expect(rows.nth(1)).toContainText('Manage passwords');
+                    await expect(rows.nth(1)).toContainText('Manage Passwords…');
                 });
             });
         });

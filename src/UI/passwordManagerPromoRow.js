@@ -51,6 +51,13 @@ export function registerPasswordManagerPromoRow(tooltip, callbacks) {
 
     tooltip.registerClickableButton(promoButton, callbacks.onOpened);
 
+    // The extension icon is remote, so show the generic extensions icon if it can't load
+    const promoIcon = tooltip.shadow.querySelector('.js-password-manager-promo-icon');
+    promoIcon?.querySelector('img')?.addEventListener('error', () => {
+        promoIcon.remove();
+        promoButton.classList.remove('tooltip__button--password-manager-promo--install');
+    });
+
     const dismissButton = tooltip.shadow.querySelector('.js-password-manager-promo-dismiss');
     if (!dismissButton) return;
 
@@ -64,12 +71,5 @@ export function registerPasswordManagerPromoRow(tooltip, callbacks) {
         // The overlay window is sized to the tooltip, so report the smaller size right away
         tooltip.setSize();
         tooltip.checkPosition();
-    });
-
-    // The extension icon is remote, so show the generic extensions icon if it can't load
-    const promoIcon = tooltip.shadow.querySelector('.js-password-manager-promo-icon');
-    promoIcon?.querySelector('img')?.addEventListener('error', () => {
-        promoIcon.remove();
-        promoButton.classList.remove('tooltip__button--password-manager-promo--install');
     });
 }
