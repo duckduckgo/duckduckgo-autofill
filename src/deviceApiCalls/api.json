@@ -226,6 +226,10 @@
       "type": "object",
       "description": "(macOS/Windows) User clicked the password manager promo row of the credentials import prompt"
     },
+    "passwordManagerPromoDismissed": {
+      "type": "object",
+      "description": "(macOS/Windows) User dismissed the password manager promo row. Native should stop sending the row in availableInputTypes"
+    },
     "getCreditCard": {
       "type": "object",
       "description": "(Windows) Get a single credit card",

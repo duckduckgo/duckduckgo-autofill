@@ -1,6 +1,7 @@
 import { escapeXML } from '../autofill-utils.js';
 import HTMLTooltip from './HTMLTooltip.js';
 import { PROVIDER_LOCKED } from '../InputTypes/Credentials.js';
+import { registerPasswordManagerPromoRow, renderPasswordManagerPromoRow } from './passwordManagerPromoRow.js';
 
 /**
  * A mapping of main autofill item type to the 'Manage XYZ…' string ID for that
@@ -52,9 +53,12 @@ class DataHTMLTooltip extends HTMLTooltip {
      *      hasOtherOptions: Boolean
      *   }): void
      *   onIncontextSignup?(): void
+     *   onPasswordManagerPromoOpened?(): void
+     *   onPasswordManagerPromoDismissed?(): void
      * }} callbacks
+     * @param {import('./passwordManagerPromoRow.js').PasswordManagerPromo | null} [passwordManagerPromo]
      */
-    render(device, config, items, callbacks) {
+    render(device, config, items, callbacks, passwordManagerPromo = null) {
         const t = device.t;
         const { wrapperClass, css, isTopAutofill, platform, themeVariant } = this.options;
 
@@ -69,9 +73,15 @@ class DataHTMLTooltip extends HTMLTooltip {
             return shouldShow && !isFirst;
         };
 
+        const hasSavedItems = items.some((item) => !['personalAddress', 'privateAddress', PROVIDER_LOCKED].includes(item.id()));
+
         // Only show manage Manage… when it's topAutofill, the provider is unlocked, and it's not just EmailProtection
-        const shouldShowManageButton =
-            isTopAutofill && items.some((item) => !['personalAddress', 'privateAddress', PROVIDER_LOCKED].includes(item.id()));
+        const shouldShowManageButton = isTopAutofill && hasSavedItems;
+
+        const passwordManagerPromoRow =
+            passwordManagerPromo && config.type === 'credentials' && hasSavedItems
+                ? renderPasswordManagerPromoRow(t, passwordManagerPromo, { separatorAbove: true, dismissible: true })
+                : '';
 
         const topClass = wrapperClass || '';
 
@@ -110,6 +120,7 @@ ${css}
             })
             .join('')}
         ${this.options.isIncontextSignupAvailable() ? this.renderEmailProtectionIncontextSignup(t, items.length > 0) : ''}
+        ${passwordManagerPromoRow}
         ${
             shouldShowManageButton
                 ? `
@@ -154,6 +165,11 @@ ${css}
                 callbacks.onIncontextSignup?.();
             });
         }
+
+        registerPasswordManagerPromoRow(this, {
+            onOpened: () => callbacks.onPasswordManagerPromoOpened?.(),
+            onDismissed: () => callbacks.onPasswordManagerPromoDismissed?.(),
+        });
 
         this.init();
         return this;

@@ -107,7 +107,7 @@
       "type": "boolean"
     },
     "passwordManagerPromo": {
-      "description": "(Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.",
+      "description": "(Windows) A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.",
       "oneOf": [
         {
           "type": "null"
@@ -120,9 +120,13 @@
             "kind": {
               "type": "string",
               "const": "discover"
+            },
+            "extensionName": {
+              "type": "string",
+              "description": "A password manager the row names as an example"
             }
           },
-          "required": ["kind"]
+          "required": ["kind", "extensionName"]
         },
         {
           "type": "object",

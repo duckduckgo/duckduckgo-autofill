@@ -2,6 +2,7 @@ import {
     CloseAutofillParentCall,
     CredentialsImportFlowPermanentlyDismissedCall,
     OpenPasswordManagerPromoCall,
+    PasswordManagerPromoDismissedCall,
     StartCredentialsImportFlowCall,
 } from './deviceApiCalls/__generated__/deviceApiCalls.js';
 
@@ -95,6 +96,10 @@ class CredentialsImport {
     async passwordManagerPromoOpened() {
         this.device.deviceApi.notify(new OpenPasswordManagerPromoCall(null));
         this.device.deviceApi.notify(new CloseAutofillParentCall(null));
+    }
+
+    async passwordManagerPromoDismissed() {
+        this.device.deviceApi.notify(new PasswordManagerPromoDismissedCall(null));
     }
 
     async dismissed() {

@@ -698,3 +698,49 @@ hr:first-child {
     white-space: nowrap;
     line-height: 1.25;
 }
+
+.password-manager-promo {
+    position: relative;
+}
+/* Keeps the promo text clear of the dismiss button on top of it */
+.password-manager-promo--dismissible .tooltip__button--password-manager-promo {
+    padding-right: 40px;
+}
+.password-manager-promo__dismiss {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+.password-manager-promo__dismiss::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--icon-color);
+    -webkit-mask-image: url('../img/close.svg');
+    mask-image: url('../img/close.svg');
+    mask-size: 16px 16px;
+    mask-repeat: no-repeat;
+    mask-position: center center;
+}
+.password-manager-promo__dismiss.currentFocus,
+.wrapper:not(.top-autofill) .password-manager-promo__dismiss:hover {
+    background-color: var(--hover-bg);
+}
+@media (prefers-color-scheme: dark) {
+    .password-manager-promo__dismiss::before {
+        background-color: var(--icon-color-dark);
+    }
+    .password-manager-promo__dismiss.currentFocus,
+    .wrapper:not(.top-autofill) .password-manager-promo__dismiss:hover {
+        background-color: var(--hover-bg-dark);
+    }
+}

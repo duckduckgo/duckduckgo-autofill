@@ -39,6 +39,12 @@ export class HTMLTooltipUIController extends UIController {
     _activeInputType = 'unknown';
 
     /**
+     * Overwritten when calling createTooltip, so that updateItems keeps the row
+     * @type {TopContextData['passwordManagerPromo']}
+     */
+    _passwordManagerPromo = null;
+
+    /**
      * @param {HTMLTooltipControllerOptions} options
      * @param {Partial<import('../HTMLTooltip.js').HTMLTooltipOptions>} htmlTooltipOptions
      */
@@ -96,6 +102,7 @@ export class HTMLTooltipUIController extends UIController {
         this._attachListeners();
         const config = getInputConfigFromType(topContextData.inputType);
         this._activeInputType = topContextData.inputType;
+        this._passwordManagerPromo = topContextData.passwordManagerPromo ?? null;
 
         /**
          * @type {import('../HTMLTooltip').HTMLTooltipOptions}
@@ -162,20 +169,8 @@ export class HTMLTooltipUIController extends UIController {
             this._options.device,
             config,
             asRenderers,
-            {
-                onSelect: (id) => {
-                    this._onSelect(topContextData.inputType, data, id);
-                },
-                onManage: (type) => {
-                    this._onManage(type);
-                },
-                onIncontextSignupDismissed: (flags) => {
-                    this._onIncontextSignupDismissed(flags);
-                },
-                onIncontextSignup: () => {
-                    this._onIncontextSignup();
-                },
-            },
+            this._dataTooltipCallbacks(topContextData.inputType, data),
+            this._passwordManagerPromo,
         );
     }
 
@@ -189,26 +184,48 @@ export class HTMLTooltipUIController extends UIController {
 
         const activeTooltip = this.getActiveTooltip();
         if (activeTooltip instanceof DataHTMLTooltip) {
-            activeTooltip?.render(this._options.device, config, asRenderers, {
-                onSelect: (id) => {
-                    this._onSelect(this._activeInputType, data, id);
-                },
-                onManage: (type) => {
-                    this._onManage(type);
-                },
-                onIncontextSignupDismissed: (flags) => {
-                    this._onIncontextSignupDismissed(flags);
-                },
-                onIncontextSignup: () => {
-                    this._onIncontextSignup();
-                },
-            });
+            activeTooltip?.render(
+                this._options.device,
+                config,
+                asRenderers,
+                this._dataTooltipCallbacks(this._activeInputType, data),
+                this._passwordManagerPromo,
+            );
         }
         // TODO: can we remove this timeout once implemented with real APIs?
         // The timeout is needed because clientHeight and clientWidth were returning 0
         setTimeout(() => {
             this.getActiveTooltip()?.setSize();
         }, 10);
+    }
+
+    /**
+     * @param {import('../../Form/matching').SupportedTypes} inputType
+     * @param {any[]} data
+     */
+    _dataTooltipCallbacks(inputType, data) {
+        return {
+            onSelect: (id) => {
+                this._onSelect(inputType, data, id);
+            },
+            onManage: (type) => {
+                this._onManage(type);
+            },
+            onIncontextSignupDismissed: (flags) => {
+                this._onIncontextSignupDismissed(flags);
+            },
+            onIncontextSignup: () => {
+                this._onIncontextSignup();
+            },
+            onPasswordManagerPromoOpened: () => {
+                this._options.device.credentialsImport.passwordManagerPromoOpened();
+            },
+            onPasswordManagerPromoDismissed: () => {
+                // Keeps the row away if the tooltip redraws before native stops sending it
+                this._passwordManagerPromo = null;
+                this._options.device.credentialsImport.passwordManagerPromoDismissed();
+            },
+        };
     }
 
     _attachListeners() {
