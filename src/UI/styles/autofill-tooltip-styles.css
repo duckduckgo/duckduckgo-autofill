@@ -731,16 +731,26 @@ hr:first-child {
     mask-repeat: no-repeat;
     mask-position: center center;
 }
-.password-manager-promo__dismiss.currentFocus,
-.wrapper:not(.top-autofill) .password-manager-promo__dismiss:hover {
-    background-color: var(--hover-bg);
+.password-manager-promo--dismissible:has(.currentFocus),
+:where(.wrapper:not(.top-autofill)) .password-manager-promo--dismissible:hover {
+    --color-primary: var(--hover-color-primary);
+    --color-secondary: var(--hover-color-secondary);
+    --icon-color: var(--hover-color-primary);
+    & .tooltip__button {
+        background-color: var(--hover-bg);
+    }
 }
 @media (prefers-color-scheme: dark) {
     .password-manager-promo__dismiss::before {
         background-color: var(--icon-color-dark);
     }
-    .password-manager-promo__dismiss.currentFocus,
-    .wrapper:not(.top-autofill) .password-manager-promo__dismiss:hover {
-        background-color: var(--hover-bg-dark);
+    .password-manager-promo--dismissible:has(.currentFocus),
+    :where(.wrapper:not(.top-autofill)) .password-manager-promo--dismissible:hover {
+        --color-primary-dark: var(--hover-color-primary-dark);
+        --color-secondary-dark: var(--hover-color-secondary-dark);
+        --icon-color-dark: var(--hover-color-primary-dark);
+        & .tooltip__button {
+            background-color: var(--hover-bg-dark);
+        }
     }
 }
