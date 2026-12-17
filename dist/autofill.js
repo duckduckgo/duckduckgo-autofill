@@ -14440,6 +14440,7 @@ Source: "${matchedFrom}"`;
       tooltip.unsetActiveButton();
       container.remove();
       tooltip.shadow.querySelector(".js-password-manager-promo-separator")?.remove();
+      if (tooltip.tooltip) tooltip.tooltip.style.minHeight = "auto";
       tooltip.setSize();
       tooltip.checkPosition();
     });

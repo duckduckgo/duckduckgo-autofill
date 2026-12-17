@@ -68,7 +68,9 @@ export function registerPasswordManagerPromoRow(tooltip, callbacks) {
         tooltip.unsetActiveButton();
         container.remove();
         tooltip.shadow.querySelector('.js-password-manager-promo-separator')?.remove();
-        // The overlay window is sized to the tooltip, so report the smaller size right away
+        // The overlay window is sized to the tooltip, so report the smaller size right away.
+        // On macOS the tooltip is at least as tall as that window, which would keep it from shrinking
+        if (tooltip.tooltip) tooltip.tooltip.style.minHeight = 'auto';
         tooltip.setSize();
         tooltip.checkPosition();
     });
