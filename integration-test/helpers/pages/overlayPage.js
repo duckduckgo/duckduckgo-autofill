@@ -23,6 +23,24 @@ export function overlayPage(page) {
             await button.click({ force: true });
         }
 
+        async dismissPasswordManagerPromoRow() {
+            const button = page.getByRole('button', { name: 'Dismiss' });
+            // addTopAutofillMouseFocus aims 50px into the button, which is past the edge of this small button.
+            // The overlay ignores the first mouse move, so move twice, both times inside the button.
+            const box = await button.boundingBox();
+            if (!box) throw new Error('The dismiss button is not visible');
+            const x = box.x + box.width / 2;
+            const y = box.y + box.height / 2;
+            for (const point of [
+                { x: x - 4, y: y - 4 },
+                { x, y },
+            ]) {
+                await page.evaluate((detail) => window.dispatchEvent(new CustomEvent('mouseMove', { detail })), point);
+                await page.mouse.move(point.x, point.y);
+            }
+            await button.click({ force: true });
+        }
+
         /**
          * When we're in an overlay, 'closeAutofillParent' should not be called.
          * @params {string} callName
@@ -84,7 +102,7 @@ export function overlayPage(page) {
         }
 
         async assertCallHappenedTimes(callName, times) {
-            const calls = await mockedCalls(page, { names: [callName] });
+            const calls = await mockedCalls(page, { names: [callName], minCount: times });
             expect(calls.length).toBe(times);
         }
 

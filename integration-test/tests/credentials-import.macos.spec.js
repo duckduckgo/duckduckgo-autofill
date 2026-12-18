@@ -164,14 +164,14 @@ test.describe('Import credentials prompt', () => {
                 const overlay = await openImportPrompt(page);
 
                 await overlay.assertTooltipOpen('Import passwords to DuckDuckGo');
-                await overlay.assertTextNotPresent('Add a Password Manager Extension');
+                await overlay.assertTextNotPresent('Add a password manager');
             });
 
             test('when the promo is discover, the discover row is shown', async ({ page }) => {
-                const overlay = await openImportPrompt(page, { kind: 'discover' });
+                const overlay = await openImportPrompt(page, { kind: 'discover', extensionName: '1Password' });
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add a Password Manager Extension',
-                    text: 'Use 1Password, Bitwarden, and more in DuckDuckGo',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like 1Password now work in DuckDuckGo',
                 });
             });
 
@@ -188,8 +188,8 @@ test.describe('Import credentials prompt', () => {
 
                 // The extension name is escaped, so the tags show up as text instead of being rendered as markup
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add the <b>1Password</b> Extension',
-                    text: 'You use <b>1Password</b> in Chrome',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like <b>1Password</b> now work in DuckDuckGo',
                     iconUri,
                 });
             });
@@ -200,20 +200,127 @@ test.describe('Import credentials prompt', () => {
                 const overlay = await openImportPrompt(page, { kind: 'install', extensionName: '1Password', iconUri });
 
                 await overlay.assertPasswordManagerPromoRow({
-                    heading: 'Add the 1Password Extension',
-                    text: 'You use 1Password in Chrome',
+                    heading: 'Add a password manager',
+                    text: 'Extensions like 1Password now work in DuckDuckGo',
                 });
             });
 
             test('when the promo row is clicked, native API call is made', async ({ page }) => {
-                const overlay = await openImportPrompt(page, { kind: 'discover' });
-                await overlay.clickButtonWithText('Add a Password Manager Extension');
+                const overlay = await openImportPrompt(page, { kind: 'discover', extensionName: '1Password' });
+                await overlay.clickButtonWithText('Add a password manager');
 
                 await overlay.assertCallHappenedTimes('openPasswordManagerPromo', 1);
                 await overlay.assertCloseAutofillParent();
                 const importCalls = await mockedCalls(page, { names: ['startCredentialsImportFlow'], minCount: 0 });
                 expect(importCalls).toHaveLength(0);
             });
+
+            test.describe('under saved logins', () => {
+                /**
+                 * @param {import('@playwright/test').Page} page
+                 */
+                async function openSavedLogins(page) {
+                    await forwardConsoleMessages(page);
+                    await createWebkitMocks()
+                        .withAvailableInputTypes(createAvailableInputTypes())
+                        .withCredentials({ id: '01', username: 'dax@duck.com', password: '123456' }, 'credentials.password')
+                        .withPasswordManagerPromo?.({ kind: 'discover', extensionName: '1Password' })
+                        .applyTo(page);
+
+                    await createAutofillScript()
+                        .replaceAll(macosContentScopeReplacements({ overlay: true }))
+                        .replace('isTopFrame', true)
+                        .platform('macos')
+                        .applyTo(page);
+
+                    const overlay = overlayPage(page);
+                    await overlay.navigate();
+                    return overlay;
+                }
+
+                test('the promo row is shown between the logins and the manage button', async ({ page }) => {
+                    await openSavedLogins(page);
+
+                    const rows = page.locator('.tooltip > button, .js-password-manager-promo');
+                    await expect(rows.nth(0)).toContainText('dax@duck.com');
+                    await expect(rows.nth(1)).toContainText('Add a password manager');
+                    await expect(rows.nth(1)).toContainText('Extensions like 1Password now work in DuckDuckGo');
+                    await expect(rows.nth(2)).toContainText('Manage Passwords…');
+                });
+
+                test('when the promo row is clicked, native API call is made', async ({ page }) => {
+                    const overlay = await openSavedLogins(page);
+                    await overlay.clickButtonWithText('Add a password manager');
+
+                    await overlay.assertCallHappenedTimes('openPasswordManagerPromo', 1);
+                    const fillCalls = await mockedCalls(page, { names: ['pmHandlerGetAutofillCredentials'], minCount: 0 });
+                    expect(fillCalls).toHaveLength(0);
+                });
+
+                test('when the promo row is dismissed, the row and its separator go away', async ({ page }) => {
+                    const overlay = await openSavedLogins(page);
+                    await overlay.dismissPasswordManagerPromoRow();
+
+                    await overlay.assertCallHappenedTimes('passwordManagerPromoDismissed', 1);
+                    await overlay.assertTextNotPresent('Add a password manager');
+                    await expect(page.locator('.tooltip > hr')).toHaveCount(1);
+                    const rows = page.locator('.tooltip > button');
+                    await expect(rows.nth(0)).toContainText('dax@duck.com');
+                    await expect(rows.nth(1)).toContainText('Manage Passwords…');
+                });
+
+                test('the promo row is not shown under a generated password', async ({ page }) => {
+                    await forwardConsoleMessages(page);
+                    await createWebkitMocks()
+                        .withAvailableInputTypes(createAvailableInputTypes())
+                        .withGeneratedPassword?.('generated-password', 'dax@duck.com')
+                        .withPasswordManagerPromo?.({ kind: 'discover', extensionName: '1Password' })
+                        .applyTo(page);
+
+                    await createAutofillScript()
+                        .replaceAll(macosContentScopeReplacements({ overlay: true }))
+                        .replace('isTopFrame', true)
+                        .platform('macos')
+                        .applyTo(page);
+
+                    const overlay = overlayPage(page);
+                    await overlay.navigate();
+                    await overlay.assertTooltipOpen('Generated password');
+                    await overlay.assertTextNotPresent('Add a password manager');
+                });
+            });
+        });
+    });
+
+    test.describe('password manager promo row in the page', () => {
+        test('when the promo row is dismissed, it is not shown when the field is focused again', async ({ page }) => {
+            await forwardConsoleMessages(page);
+            await createWebkitMocks()
+                .withAvailableInputTypes(
+                    createAvailableInputTypes({
+                        passwordManagerPromo: { kind: 'discover', extensionName: '1Password' },
+                    }),
+                )
+                .withCredentials({ id: '01', username: 'dax@duck.com', password: '123456' })
+                .applyTo(page);
+
+            await createAutofillScript().replaceAll(macosContentScopeReplacements()).platform('macos').applyTo(page);
+
+            const login = loginPage(page);
+            await login.navigate();
+            await login.clickIntoUsernameInput();
+            await login.assertTooltipOpen('Add a password manager');
+
+            await page.getByRole('button', { name: 'Dismiss' }).click();
+            const dismissCalls = await mockedCalls(page, { names: ['passwordManagerPromoDismissed'], minCount: 1 });
+            expect(dismissCalls).toHaveLength(1);
+            await login.assertTooltipNotOpen('Add a password manager');
+
+            await page.keyboard.press('Escape');
+            await login.assertTooltipNotOpen('dax@duck.com');
+            await login.clickIntoUsernameInput();
+            await login.assertTooltipOpen('dax@duck.com');
+            await login.assertTooltipNotOpen('Add a password manager');
         });
     });
 });

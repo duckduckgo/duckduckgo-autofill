@@ -185,6 +185,12 @@ export interface API {
     [k: string]: unknown;
   };
   /**
+   * (macOS/Windows) User dismissed the password manager promo row. Native should stop sending the row in availableInputTypes
+   */
+  passwordManagerPromoDismissed?: {
+    [k: string]: unknown;
+  };
+  /**
    * (Windows) Get a single credit card
    */
   getCreditCard?: {
@@ -513,12 +519,16 @@ export interface AvailableInputTypes {
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
   /**
-   * (Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.
+   * A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
    */
   passwordManagerPromo?:
     | null
     | {
         kind: "discover";
+        /**
+         * A password manager the row names as an example
+         */
+        extensionName: string;
       }
     | {
         kind: "install";
@@ -669,12 +679,16 @@ export interface AvailableInputTypes1 {
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
   /**
-   * (Windows) A third-party password manager offer shown as a second row of the credentials import prompt. Absent or null means no row.
+   * A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
    */
   passwordManagerPromo?:
     | null
     | {
         kind: "discover";
+        /**
+         * A password manager the row names as an example
+         */
+        extensionName: string;
       }
     | {
         kind: "install";

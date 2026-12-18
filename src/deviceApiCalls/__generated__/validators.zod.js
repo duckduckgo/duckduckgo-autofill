@@ -178,7 +178,8 @@ export const availableInputTypesSchema = z.object({
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
     credentialsImport: z.boolean().optional(),
     passwordManagerPromo: z.union([z.object({
-            kind: z.literal("discover")
+            kind: z.literal("discover"),
+            extensionName: z.string()
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),
@@ -251,7 +252,8 @@ export const availableInputTypes1Schema = z.object({
     credentialsProviderStatus: z.union([z.literal("locked"), z.literal("unlocked")]).optional(),
     credentialsImport: z.boolean().optional(),
     passwordManagerPromo: z.union([z.object({
-            kind: z.literal("discover")
+            kind: z.literal("discover"),
+            extensionName: z.string()
         }), z.object({
             kind: z.literal("install"),
             extensionName: z.string(),
@@ -482,6 +484,7 @@ export const apiSchema = z.object({
     openManageIdentities: z.record(z.unknown()).optional(),
     startCredentialsImportFlow: z.record(z.unknown()).optional(),
     openPasswordManagerPromo: z.record(z.unknown()).optional(),
+    passwordManagerPromoDismissed: z.record(z.unknown()).optional(),
     getCreditCard: z.record(z.unknown()).and(z.object({
         id: z.literal("getCreditCardResponse").optional(),
         paramValidator: getCreditCardParamSchema.optional(),

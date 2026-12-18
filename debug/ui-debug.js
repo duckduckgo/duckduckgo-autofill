@@ -69,6 +69,24 @@ const credentials = [
         type: 'credentials.password',
         verticalSpacing: 2,
     },
+    {
+        title: 'password manager discover row under saved logins',
+        data: [createCredentialsTooltipItem({ id: 'abc', username: 'dax@example.com' })],
+        type: 'credentials.username',
+        verticalSpacing: 3,
+        passwordManagerPromo: { kind: 'discover', extensionName: '1Password' },
+    },
+    {
+        title: 'password manager install row under saved logins',
+        data: [createCredentialsTooltipItem({ id: 'abc', username: 'dax@example.com' })],
+        type: 'credentials.username',
+        verticalSpacing: 3,
+        passwordManagerPromo: {
+            kind: 'install',
+            extensionName: '1Password',
+            iconUri: 'https://staticcdn.duckduckgo.com/d5c04536-5379-4709-8d19-d13fdd456ff6/extensions-test/onepassword-128.png',
+        },
+    },
 ]
 
 const identities = [
@@ -222,7 +240,7 @@ const importTooltips = [
         type: 'import',
         title: 'import with password manager discover row',
         marginBottom: 195,
-        passwordManagerPromo: { kind: 'discover' },
+        passwordManagerPromo: { kind: 'discover', extensionName: '1Password' },
     },
     {
         type: 'import',
@@ -297,7 +315,9 @@ function createTooltip(item, uniqueId) {
         onSelect(p0) {
             console.log(p0);
         },
-    });
+        onPasswordManagerPromoOpened() {},
+        onPasswordManagerPromoDismissed() {},
+    }, item.passwordManagerPromo);
 }
 function createImportTooltip(item, uniqueId) {
     const elem = createAnchor(item, uniqueId);

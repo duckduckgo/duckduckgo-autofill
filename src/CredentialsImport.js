@@ -2,6 +2,7 @@ import {
     CloseAutofillParentCall,
     CredentialsImportFlowPermanentlyDismissedCall,
     OpenPasswordManagerPromoCall,
+    PasswordManagerPromoDismissedCall,
     StartCredentialsImportFlowCall,
 } from './deviceApiCalls/__generated__/deviceApiCalls.js';
 
@@ -95,6 +96,12 @@ class CredentialsImport {
     async passwordManagerPromoOpened() {
         this.device.deviceApi.notify(new OpenPasswordManagerPromoCall(null));
         this.device.deviceApi.notify(new CloseAutofillParentCall(null));
+    }
+
+    async passwordManagerPromoDismissed() {
+        // Each new tooltip on this page reads the promo from these settings, so remove it there too
+        this.device.settings.setAvailableInputTypes({ passwordManagerPromo: null });
+        this.device.deviceApi.notify(new PasswordManagerPromoDismissedCall(null));
     }
 
     async dismissed() {
