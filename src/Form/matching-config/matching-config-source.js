@@ -245,7 +245,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|busca|busqueda|filtra|dos pasos|un solo uso' +
                         // Swedish
-                        '|sök|filter|ämne|multifaktorsautentisering|tvåfaktorsautentisering|två.?faktor|engångs',
+                        '|sök|filter|ämne|multifaktorsautentisering|tvåfaktorsautentisering|två.?faktor|engångs' +
+                        // Polish
+                        '|szukaj|wyszukiw|\\btemat|tytu[łl]|dwuetapow|dwusk[łl]adnikow|jednorazow',
                     skip: 'phone|mobile|email|password',
                 },
                 totp: {
@@ -262,7 +264,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|correo electr|correo-e|^correo$' +
                         // Swedish
-                        '|\\be.?post|e.?postadress',
+                        '|\\be.?post|e.?postadress' +
+                        // Polish
+                        '|poczt[ay] elektroniczn',
                     skip: 'phone|(first.?|last.?)name|number|code|\\bdate\\b',
                     forceUnknown: 'search|filter|subject|title|\\btab\\b|otp',
                 },
@@ -278,12 +282,17 @@ const matchingConfiguration = {
                         // Spanish
                         '|clave|contraseña' +
                         // Swedish
-                        '|lösenord',
+                        '|lösenord' +
+                        // Polish
+                        '|has[łl][oa](?![a-z])',
                     skip: 'email|one-time|error|hint|^username$',
                     forceUnknown: 'search|captcha|pin',
                 },
                 newPassword: {
-                    match: 'new|confirm|re.?(enter|type)|repeat|update\\b',
+                    match:
+                        'new|confirm|re.?(enter|type)|repeat|update\\b' +
+                        // Polish
+                        '|now(e|ego) has[łl]|(powtórz|potwierdź) has[łl]o|potwierdzenie (nowego )?has[łl]a',
                 },
                 currentPassword: {
                     match: 'current|old|previous|expired|existing',
@@ -304,7 +313,9 @@ const matchingConfiguration = {
                         // in Spanish dni and nie stand for id number, often used as username
                         '|\\bdni\\b|\\bnie\\b| del? documento|documento de identidad' +
                         // Swedish
-                        '|användarnamn|kontonamn|användar-id',
+                        '|användarnamn|kontonamn|användar-id' +
+                        // Polish
+                        '|u[żz]ytkownik|identyfikator(?! podatkow)|numer klienta',
                     skip: 'phone|first.?name|last.?name',
                     forceUnknown:
                         'search|policy' +
@@ -406,7 +417,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|clave(?! su)|olvidó su (clave|contraseña)|sesión|conect(arse|ado)|conéctate|acce(de|so)|entrar' +
                         // Swedish
-                        '|logga (in|ut)|avprenumerera|avregistrera|glömt lösenord|återställ lösenord',
+                        '|logga (in|ut)|avprenumerera|avregistrera|glömt lösenord|återställ lösenord' +
+                        // Polish
+                        '|(za|wy)loguj|logowan|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|z?resetuj) has[łl]o|odzyskiwanie has[łl]a',
                 },
                 signupRegex: {
                     match:
@@ -422,7 +435,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|regis(trarse|tro)|regístrate|inscr(ibirse|ipción|íbete)|solicitar|crea(r cuenta)?|nueva cuenta|nuevo (cliente|usuario)|preferencias|perfil|lista de correo' +
                         // Swedish
-                        '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera|till kassan|gäst|köp|beställ|schemalägg|ny kund|(repetera|bekräfta) lösenord',
+                        '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera|till kassan|gäst|köp|beställ|schemalägg|ny kund|(repetera|bekräfta) lösenord' +
+                        // Polish
+                        '|rejestr(acj[ai]|uj)|załóż konto|utwórz|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj|\\bkup(uj)?\\b|zamów|nowy (klient|użytkownik)|(powtórz|potwierdź) has[łl]o|potwierdzenie has[łl]a',
                 },
                 conservativeSignupRegex: {
                     match:
@@ -438,7 +453,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|regis(trarse|tro)|regístrate|inscr(ibirse|ipción|íbete)|crea(r cuenta)?|nueva cuenta|nuevo (cliente|usuario)|preferencias|lista de correo' +
                         // Swedish
-                        '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera',
+                        '|registrer(a|ing)|(nytt|öppna) konto|nyhetsbrev|prenumer(era|ation)|kontakt|skapa|starta|inställningar|min (sida|kundvagn)|uppdatera' +
+                        // Polish
+                        '|rejestr(acj[ai]|uj)|załóż konto|utwórz konto|nowe konto|zapisz się|subskrybuj|subskrypcj|ustawienia|preferencje|aktualizuj',
                 },
                 resetPasswordLink: {
                     match:
@@ -454,7 +471,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|re(iniciar|cuperar) (contraseña|clave)|olvid(ó su|aste tu|é mi) (contraseña|clave)|recordar( su)? (contraseña|clave)' +
                         // Swedish
-                        '|glömt lösenord|återställ lösenord',
+                        '|glömt lösenord|återställ lösenord' +
+                        // Polish
+                        '|nie pamiętasz hasła|zapomnia(łeś|łaś|łem|ne) has[łl]|(przypomnij|odzyskaj|z?resetuj) has[łl]o|odzyskiwanie has[łl]a',
                 },
                 loginProvidersRegex: {
                     match:
@@ -466,7 +485,9 @@ const matchingConfiguration = {
                         // Dutch
                         '| met ' +
                         // French
-                        '| avec ',
+                        '| avec ' +
+                        // Polish
+                        '| przez | przy pomocy | za pomocą ',
                 },
                 passwordHintsRegex: {
                     match:
@@ -488,7 +509,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|enviar|confirmar|registrarse|continuar|siguiente|comprar|donar' +
                         // Swedish
-                        '|skicka|bekräfta|spara|fortsätt|nästa|logga in|köp|handla|till kassan|registrera|donera',
+                        '|skicka|bekräfta|spara|fortsätt|nästa|logga in|köp|handla|till kassan|registrera|donera' +
+                        // Polish
+                        '|wyślij|potwierdź|zapisz|kontynuuj|dalej|następn|zaloguj|zarejestruj|\\bkup(uj)?\\b|zapłać|subskrybuj|wesprzyj|prześlij|zatwierdź',
                 },
                 submitButtonUnlikelyRegex: {
                     match:
@@ -504,7 +527,9 @@ const matchingConfiguration = {
                         // Spanish
                         '|anular|cancelar|imprimir|cerrar' +
                         // Swedish
-                        '|avbryt|lösenord|visa|dölj|skirv ut|tillbaka|redan',
+                        '|avbryt|lösenord|visa|dölj|skirv ut|tillbaka|redan' +
+                        // Polish
+                        '|anuluj|has[łl][oa](?![a-z])|pokaż|ukryj|drukuj|wstecz|powrót|wróć|zamknij|(masz|posiadasz) już konto|czytaj dalej',
                 },
             },
         },

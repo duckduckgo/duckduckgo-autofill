@@ -9,7 +9,7 @@ Autofill is a script that DuckDuckGo's apps inject into web pages. There is no a
 
 This skill says which suite proves what, and lists the rules and traps that the suites and their docs don't spell out.
 
-The native apps (macOS, iOS, Android, Windows) are out of scope. They have their own end-to-end flows. Don't try to build or launch one from here, and report anything that only a native app can show as unverified.
+The native apps (macOS, iOS, Android, Windows) can't be built from this checkout. When a claim needs one (the native prompt, what the app does with a message, a change to the app's side too), go to the [ddg-workflow](https://github.com/duckduckgo/ddg-workflow) meta repo and follow its `skills/verify-autofill-in-apps/SKILL.md`. When this checkout is ddg-workflow's `autofill` submodule, `git rev-parse --show-superproject-working-tree` prints the meta repo's path. Otherwise look for a ddg-workflow checkout next to this one. Without one, report those claims as unverified.
 
 ## Which suite proves what
 
