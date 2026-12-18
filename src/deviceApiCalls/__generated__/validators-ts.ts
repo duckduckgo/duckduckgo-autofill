@@ -519,7 +519,7 @@ export interface AvailableInputTypes {
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
   /**
-   * (Windows) A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
+   * A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
    */
   passwordManagerPromo?:
     | null
@@ -679,7 +679,7 @@ export interface AvailableInputTypes1 {
   credentialsProviderStatus?: "locked" | "unlocked";
   credentialsImport?: boolean;
   /**
-   * (Windows) A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
+   * A third-party password manager offer, shown under the credentials import prompt or under saved logins. Absent or null means no row.
    */
   passwordManagerPromo?:
     | null

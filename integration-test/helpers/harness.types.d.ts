@@ -65,6 +65,8 @@ interface MockBuilder<State, Mocks extends Record<string, any>> {
     ): MockBuilder<State, Mocks>;
     // Adds the password manager promo row to the topContextData set by an earlier call
     withPasswordManagerPromo?(passwordManagerPromo: TopContextData['passwordManagerPromo']): MockBuilder<State, Mocks>;
+    // Sets topContextData to offer a generated password, as the page does for a new password field
+    withGeneratedPassword?(password: string, username?: string): MockBuilder<State, Mocks>;
     // Remove handlers to test roll-out logic
     removeHandlers?(handlers: (keyof Mocks)[]): MockBuilder<State, Mocks>;
     // observe the current state

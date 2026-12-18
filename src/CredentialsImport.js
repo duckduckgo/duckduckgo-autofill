@@ -99,6 +99,8 @@ class CredentialsImport {
     }
 
     async passwordManagerPromoDismissed() {
+        // Each new tooltip on this page reads the promo from these settings, so remove it there too
+        this.device.settings.setAvailableInputTypes({ passwordManagerPromo: null });
         this.device.deviceApi.notify(new PasswordManagerPromoDismissedCall(null));
     }
 

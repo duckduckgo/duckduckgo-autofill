@@ -268,7 +268,59 @@ test.describe('Import credentials prompt', () => {
                     await expect(rows.nth(0)).toContainText('dax@duck.com');
                     await expect(rows.nth(1)).toContainText('Manage Passwords…');
                 });
+
+                test('the promo row is not shown under a generated password', async ({ page }) => {
+                    await forwardConsoleMessages(page);
+                    await createWebkitMocks()
+                        .withAvailableInputTypes(createAvailableInputTypes())
+                        .withGeneratedPassword?.('generated-password', 'dax@duck.com')
+                        .withPasswordManagerPromo?.({ kind: 'discover', extensionName: '1Password' })
+                        .applyTo(page);
+
+                    await createAutofillScript()
+                        .replaceAll(macosContentScopeReplacements({ overlay: true }))
+                        .replace('isTopFrame', true)
+                        .platform('macos')
+                        .applyTo(page);
+
+                    const overlay = overlayPage(page);
+                    await overlay.navigate();
+                    await overlay.assertTooltipOpen('Generated password');
+                    await overlay.assertTextNotPresent('Add a password manager');
+                });
             });
+        });
+    });
+
+    test.describe('password manager promo row in the page', () => {
+        test('when the promo row is dismissed, it is not shown when the field is focused again', async ({ page }) => {
+            await forwardConsoleMessages(page);
+            await createWebkitMocks()
+                .withAvailableInputTypes(
+                    createAvailableInputTypes({
+                        passwordManagerPromo: { kind: 'discover', extensionName: '1Password' },
+                    }),
+                )
+                .withCredentials({ id: '01', username: 'dax@duck.com', password: '123456' })
+                .applyTo(page);
+
+            await createAutofillScript().replaceAll(macosContentScopeReplacements()).platform('macos').applyTo(page);
+
+            const login = loginPage(page);
+            await login.navigate();
+            await login.clickIntoUsernameInput();
+            await login.assertTooltipOpen('Add a password manager');
+
+            await page.getByRole('button', { name: 'Dismiss' }).click();
+            const dismissCalls = await mockedCalls(page, { names: ['passwordManagerPromoDismissed'], minCount: 1 });
+            expect(dismissCalls).toHaveLength(1);
+            await login.assertTooltipNotOpen('Add a password manager');
+
+            await page.keyboard.press('Escape');
+            await login.assertTooltipNotOpen('dax@duck.com');
+            await login.clickIntoUsernameInput();
+            await login.assertTooltipOpen('dax@duck.com');
+            await login.assertTooltipNotOpen('Add a password manager');
         });
     });
 });
